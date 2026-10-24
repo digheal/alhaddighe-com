@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Contact">
+  <p class="eyebrow">Contact</p>
+  <h1>Say hello</h1>
+  <p class="muted">
+    Questions about clean energy programs, a role you think I'd be good for, or just want to talk shop? Send a note.
+  </p>
+
+  <!-- The form doesn't send yet. Phase 4 connects it to email and adds spam protection. -->
+  <form class="card" onsubmit="return false">
+    <label for="name">Name</label>
+    <input id="name" name="name" autocomplete="name" />
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" />
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5"></textarea>
+    <div class="form-foot">
+      <button class="button" type="submit" disabled>Send</button>
+      <span class="tag-todo">sending comes in Phase 4</span>
+    </div>
+  </form>
+
+  <p class="elsewhere">Or find me on <span class="muted">LinkedIn</span> <span class="tag-todo">link needed</span></p>
+</Base>
+
+<style>
+  form { margin-top: 2rem; }
+  .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .elsewhere { margin-top: 2rem; }
+</style>

@@ -1,0 +1,41 @@
+---
+import "../styles/global.css";
+
+const { title, description = "Alhad Dighe, program manager in Oakland working on energy efficiency and electrification." } = Astro.props;
+
+const nav = [
+  { href: "/about/", label: "About" },
+  { href: "/writing/", label: "Writing" },
+  { href: "/interests/", label: "Interests" },
+  { href: "/contact/", label: "Contact" },
+];
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Keep search engines out until launch. -->
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={description} />
+    <title>{title ? `${title} · Alhad Dighe` : "Alhad Dighe"}</title>
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="site-name" href="/">Alhad Dighe<span class="dot" aria-hidden="true"></span></a>
+      <nav class="site-nav" aria-label="Main">
+        {nav.map((item) => (
+          <a href={item.href} aria-current={path.startsWith(item.href) ? "page" : undefined}>{item.label}</a>
+        ))}
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      © {year} Alhad Dighe · Oakland, California
+    </footer>
+  </body>
+</html>

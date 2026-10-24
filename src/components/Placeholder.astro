@@ -1,0 +1,7 @@
+---
+// Dashed box that marks where real content (photo, resume, etc.) will go.
+const { label, ratio = "auto", class: className } = Astro.props;
+---
+<div class:list={["placeholder", className]} style={`aspect-ratio: ${ratio}`}>
+  <span>Placeholder: {label}</span>
+</div>

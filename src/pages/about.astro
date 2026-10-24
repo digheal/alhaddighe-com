@@ -1,0 +1,96 @@
+---
+import Base from "../layouts/Base.astro";
+import Placeholder from "../components/Placeholder.astro";
+
+const roles = [
+  { org: "StopWaste", title: "Program Manager, BayREN Green Labeling", dates: "Dates TBD" },
+  { org: "CELI", title: "Facilitation Coordinator", dates: "Dates TBD" },
+];
+const skills = ["Program management", "Energy efficiency", "Building electrification", "Facilitation", "Stakeholder engagement"];
+---
+<Base title="About">
+  <p class="eyebrow">About</p>
+  <h1>About Alhad</h1>
+
+  <div class="story">
+    <div>
+      <p class="lede">
+        A short story goes here: how you got into clean energy, what you care about, and what you're working toward.
+        <span class="tag-todo">placeholder</span>
+      </p>
+      <p class="muted">
+        Two or three paragraphs is plenty. Once the editor is set up, you'll be able to write this yourself in the browser.
+      </p>
+    </div>
+    <Placeholder label="photo" ratio="4 / 5" />
+  </div>
+
+  <h2>Resume</h2>
+  <div class="resume-head">
+    <p class="muted">The highlights. The full version is in the PDF.</p>
+    <a class="button" aria-disabled="true" role="link">Download PDF</a>
+  </div>
+
+  <h3 class="section-label">Experience</h3>
+  <ul class="roles">
+    {roles.map((r) => (
+      <li>
+        <div class="role-top">
+          <strong>{r.title}</strong>
+          <span class="muted">{r.dates}</span>
+        </div>
+        <div class="muted">{r.org}</div>
+        <p>One or two lines on what you do and what you've accomplished here. <span class="tag-todo">placeholder</span></p>
+      </li>
+    ))}
+  </ul>
+
+  <h3 class="section-label">Skills</h3>
+  <ul class="skills">
+    {skills.map((s) => <li>{s}</li>)}
+  </ul>
+
+  <h3 class="section-label">Education</h3>
+  <Placeholder label="education from your resume" />
+</Base>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 12rem;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (max-width: 34rem) {
+    .story { grid-template-columns: 1fr; }
+    .story :global(.placeholder) { width: 10rem; }
+  }
+  .lede { font-size: 1.1875rem; line-height: 1.55; }
+  .resume-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .resume-head p { margin: 0; }
+  .section-label {
+    margin-top: 2rem;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .roles { list-style: none; padding: 0; margin: 0; }
+  .roles li { padding: 1rem 0; border-top: 1px solid var(--line); }
+  .roles p { margin: 0.5rem 0 0; }
+  .role-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+  .skills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skills li {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.9375rem;
+  }
+</style>

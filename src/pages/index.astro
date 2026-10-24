@@ -1,54 +1,103 @@
 ---
-const year = new Date().getFullYear();
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Placeholder from "../components/Placeholder.astro";
+import site from "../data/site.json";
+
+const latest = (await getCollection("posts"))
+  .sort((a, b) => b.data.date - a.data.date)
+  .slice(0, 3);
+const fmt = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Alhad Dighe</title>
-    <style>
-      :root {
-        --accent: #c2571a;
-        --text: #2c2c2a;
-        --muted: #5f5e5a;
-        --bg: #ffffff;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root { --text: #f1efe8; --muted: #b4b2a9; --bg: #1a1a19; }
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        background: var(--bg);
-        color: var(--text);
-        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      }
-      main { max-width: 560px; }
-      h1 { font-size: 2rem; font-weight: 600; margin: 0 0 8px; }
-      p { color: var(--muted); line-height: 1.6; margin: 0 0 24px; }
-      .dot {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
-        margin-right: 8px;
-      }
-      small { color: var(--muted); }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Alhad Dighe</h1>
-      <p>Program manager in Oakland working on energy efficiency and electrification.</p>
-      <small><span class="dot"></span>Site under construction, {year}</small>
-    </main>
-  </body>
-</html>
+<Base>
+  <section class="intro">
+    <div>
+      <p class="status"><span class="pulse" aria-hidden="true"></span>{site.status}</p>
+      <h1>Hi, I'm Alhad.</h1>
+      <p class="lede">
+        Program manager in Oakland working on energy efficiency and electrification.
+        <span class="tag-todo">draft bio</span>
+      </p>
+      <p class="muted">
+        I run the BayREN Green Labeling program at StopWaste and coordinate facilitation at CELI.{" "}
+        <a href="/about/">More about me</a>
+      </p>
+    </div>
+    <Placeholder label="photo" ratio="1" class="photo" />
+  </section>
+
+  <section>
+    <h2>California's grid, right now</h2>
+    <div class="card grid-widget">
+      <p class="muted">Live mix of where California's power is coming from (solar, wind, gas, and more), updated through the day.</p>
+      <div class="bar" aria-hidden="true">
+        <span style="flex: 34"></span><span style="flex: 22"></span><span style="flex: 18"></span><span style="flex: 26"></span>
+      </div>
+      <p class="muted small"><span class="tag-todo">coming in Phase 4</span> Placeholder bar, not real data yet.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Latest writing</h2>
+    <ul class="post-list">
+      {latest.map((post) => (
+        <li>
+          <a href={`/writing/${post.id}/`}>
+            <span class="post-title">{post.data.title}</span>
+            <span class="post-date">{fmt(post.data.date)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/writing/">All writing</a></p>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 9rem;
+    gap: 2rem;
+    align-items: start;
+  }
+  .intro :global(.photo) { border-radius: 50%; }
+  @media (max-width: 34rem) {
+    .intro { grid-template-columns: 1fr; }
+    .intro :global(.photo) { order: -1; width: 7rem; }
+  }
+  .lede { font-size: 1.25rem; line-height: 1.5; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 0.2rem 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .pulse {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.35; } }
+  }
+  .grid-widget p:first-child { margin-bottom: 1rem; }
+  .bar {
+    display: flex;
+    height: 0.75rem;
+    border-radius: 999px;
+    overflow: hidden;
+    gap: 2px;
+    margin-bottom: 0.75rem;
+  }
+  .bar span { background: var(--line); }
+  .bar span:first-child { background: var(--accent); }
+  .small { font-size: 0.875rem; margin: 0; }
+</style>
