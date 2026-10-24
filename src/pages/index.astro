@@ -1,0 +1,54 @@
+---
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Alhad Dighe</title>
+    <style>
+      :root {
+        --accent: #c2571a;
+        --text: #2c2c2a;
+        --muted: #5f5e5a;
+        --bg: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --text: #f1efe8; --muted: #b4b2a9; --bg: #1a1a19; }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main { max-width: 560px; }
+      h1 { font-size: 2rem; font-weight: 600; margin: 0 0 8px; }
+      p { color: var(--muted); line-height: 1.6; margin: 0 0 24px; }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        margin-right: 8px;
+      }
+      small { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Alhad Dighe</h1>
+      <p>Program manager in Oakland working on energy efficiency and electrification.</p>
+      <small><span class="dot"></span>Site under construction, {year}</small>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "alhaddighe-com",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Send every request through src/worker.js first so the password lock covers all pages.
+    "run_worker_first": true
+  }
+}
