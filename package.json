@@ -9,9 +9,9 @@
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "astro": "^5.7.0"
+    "astro": "^7.4.2"
   },
   "devDependencies": {
-    "wrangler": "^4.20.0"
+    "wrangler": "^4.152.0"
   }
 }
