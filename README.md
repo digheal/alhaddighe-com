@@ -6,6 +6,12 @@ Personal site for Alhad Dighe. Built with Astro, hosted on Cloudflare Workers.
 
 Cloudflare watches this repo. Every push to `main` runs `npm run build` and then `npx wrangler deploy`.
 
+## Editing the site (admin page)
+
+The easy way to change anything is the admin page at https://app.pagescms.org. Sign in with GitHub, open this repo, and you get simple forms for the home page (intro, jobs, education, links), blog posts and projects. Press Save and the site updates in a few minutes. Pictures you upload go in `public/images/`.
+
+The forms are set up in `.pages.yml`. You can also still edit the files directly, as below.
+
 ## Writing a blog post
 
 1. Open the folder `src/content/blog/` (on github.com you can do this in the browser).
@@ -18,11 +24,11 @@ Set `draft: true` on any post to hide it. Files whose names start with `_` never
 
 ## Adding a data project
 
-Same steps, in `src/content/projects/`. Fill in the `github:` line with the link to the project's repo and add `tags`. Put chart images in the same folder and add them with `![what the chart shows](./chart-name.png)`.
+Same steps, in `src/content/projects/`. Fill in the `github:` line with the link to the project's repo and add `tags`. Put chart images in the same folder and add them with `![what the chart shows](./chart-name.png)`, or put them in `public/images/` and use `![what the chart shows](/images/chart-name.png)`.
 
 ## Editing the home page
 
-The words on the home page (jobs, education, skills, interests) are listed at the top of `src/pages/index.astro`. Colors and spacing live in `src/styles/global.css`.
+The words on the home page (intro, jobs, education, off hours, GitHub and LinkedIn links) live in `src/data/home.md`. Colors and spacing live in `src/styles/global.css`.
 
 ## Unlisted on purpose
 

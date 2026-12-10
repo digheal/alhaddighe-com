@@ -1,0 +1,148 @@
+# Settings for the admin page at https://app.pagescms.org
+# It tells Pages CMS which files hold the site's words and what form to show for each.
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: src/data/home.md
+    fields:
+      - name: name
+        label: Your name
+        type: string
+        required: true
+      - name: body
+        label: Intro paragraph
+        type: rich-text
+      - name: jobs
+        label: Work
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.role}, {fields.org}"
+        fields:
+          - name: when
+            label: Dates (for example "2023 to now")
+            type: string
+          - name: role
+            label: Job title
+            type: string
+            required: true
+          - name: org
+            label: Organization
+            type: string
+            required: true
+          - name: summary
+            label: One or two sentences on the job
+            type: text
+          - name: points
+            label: Bullet points
+            type: string
+            list: true
+      - name: education
+        label: Education
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}, {fields.school}"
+        fields:
+          - name: when
+            label: Year
+            type: string
+          - name: title
+            label: Degree
+            type: string
+            required: true
+          - name: school
+            label: School
+            type: string
+            required: true
+      - name: offHours
+        label: Off hours
+        type: string
+      - name: github
+        label: GitHub link
+        type: string
+      - name: linkedin
+        label: LinkedIn link (leave empty to hide)
+        type: string
+
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    exclude: [_template.md]
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        label: One sentence summary (shows in the list of posts)
+        type: text
+      - name: draft
+        label: Draft (hidden from the site while checked)
+        type: boolean
+        default: false
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    exclude: [_template.md]
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        label: One sentence on the question and what you found
+        type: text
+        required: true
+      - name: github
+        label: GitHub repo link
+        type: string
+      - name: tags
+        label: Tags (for example Python)
+        type: string
+        list: true
+      - name: draft
+        label: Draft (hidden from the site while checked)
+        type: boolean
+        default: false
+      - name: body
+        label: Write up
+        type: rich-text
