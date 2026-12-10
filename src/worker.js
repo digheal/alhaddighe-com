@@ -24,41 +24,51 @@ const GROUPS = [
   ["Other", ["coal", "other"]],
 ];
 
-// Turn the CSV text into the latest mix. Returns null if no usable row is found.
+// Turn the CSV text into the latest mix, plus the day so far for the chart.
+// Returns null if no usable row is found.
 export function parseFuelMix(csv) {
   const lines = csv.trim().split(/\r?\n/).filter(Boolean);
   if (lines.length < 2) return null;
   const header = lines[0].split(",").map((h) => h.trim().toLowerCase());
   const timeCol = header.indexOf("time");
 
-  // The file lists the whole day; later times are blank until they happen. Use the last filled row.
-  for (let i = lines.length - 1; i > 0; i--) {
-    const cells = lines[i].split(",");
+  // The file lists the whole day; later times are blank until they happen. Skip blank rows.
+  const rows = [];
+  for (const line of lines.slice(1)) {
+    const cells = line.split(",");
     const mw = {};
-    let filled = false;
     header.forEach((name, j) => {
       if (j === timeCol || name.startsWith("interval")) return;
       const n = parseFloat(cells[j]);
-      if (Number.isFinite(n)) { mw[name] = n; filled = true; }
+      if (Number.isFinite(n)) mw[name] = n;
     });
-    if (!filled) continue;
 
     // Batteries charging and power exported show as negative numbers. They are not supply, so count them as zero.
     const supply = (name) => Math.max(0, mw[name] ?? 0);
     const total = Object.keys(mw).reduce((sum, name) => sum + supply(name), 0);
     if (total <= 0) continue;
-
-    const share = (names) => names.reduce((sum, n) => sum + supply(n), 0) / total;
-    const mix = GROUPS.map(([label, names]) => ({ label, share: round(share(names)) })).filter((g) => g.share > 0);
-    const top = [...mix].sort((a, b) => b.share - a.share)[0];
-    return {
+    const share = (names) => round(names.reduce((sum, n) => sum + supply(n), 0) / total);
+    rows.push({
       time: timeCol >= 0 ? cells[timeCol].trim() : null,
-      clean: round(share(CLEAN)),
-      top: top.label,
-      mix,
-    };
+      clean: share(CLEAN),
+      shares: GROUPS.map(([, names]) => share(names)),
+    });
   }
-  return null;
+  if (rows.length === 0) return null;
+
+  const last = rows[rows.length - 1];
+  const mix = GROUPS.map(([label], k) => ({ label, share: last.shares[k] })).filter((g) => g.share > 0);
+  const top = [...mix].sort((a, b) => b.share - a.share)[0];
+  // Every third row (15 minutes apart) is plenty for a small chart. The latest row is always kept.
+  const today = rows.filter((_, i) => i % 3 === 0 || i === rows.length - 1);
+  return {
+    time: last.time,
+    clean: last.clean,
+    top: top.label,
+    mix,
+    groups: GROUPS.map(([label]) => label),
+    today: today.map((r) => [r.time, r.clean, r.shares]),
+  };
 }
 
 const round = (x) => Math.round(x * 1000) / 1000;

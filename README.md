@@ -6,7 +6,7 @@ Personal site for Alhad Dighe. Built with Astro, hosted on Cloudflare Workers.
 
 Cloudflare watches this repo. Every push to `main` runs `npm run build` and then `npx wrangler deploy`.
 
-Pages are static files. The one exception is `/api/grid`, handled by `src/worker.js`. It fetches California's current fuel mix from CAISO (https://www.caiso.com/outlook/current/fuelsource.csv), caches it for 5 minutes, and the home page shows it as a thin bar under the intro. If CAISO is down the bar stays hidden. Tests: `npm test`.
+Pages are static files. The one exception is `/api/grid`, handled by `src/worker.js`. It fetches California's current fuel mix from CAISO (https://www.caiso.com/outlook/current/fuelsource.csv), caches it for 5 minutes, and every page shows it as a thin bar (home under the intro, other pages under the header). Hovering or tapping the bar opens a chart of the day so far, and the tab icon turns greener when the grid is cleaner. If CAISO is down the bar stays hidden. Tests: `npm test`.
 
 ## Editing the site (admin page)
 
