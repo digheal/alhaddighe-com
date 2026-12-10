@@ -147,6 +147,10 @@ content:
         label: Tags (for example Python)
         type: string
         list: true
+      - name: trend
+        label: Trend line (optional, 5 to 12 numbers that show the shape of your data, oldest first)
+        type: number
+        list: true
       - name: draft
         label: Draft (hidden from the site while checked)
         type: boolean

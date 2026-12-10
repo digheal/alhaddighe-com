@@ -33,6 +33,16 @@ const updated = now.toLocaleDateString("en-US", { year: "numeric", month: "short
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Link preview card for texts, Slack, LinkedIn and so on. The picture is public/og.png. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alhad Dighe" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

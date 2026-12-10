@@ -86,6 +86,8 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 .row p { margin: 2px 0 0; font-size: 17px; color: var(--soft); }
 .row ul { margin: 6px 0 0; padding-left: 18px; font-size: 17px; color: var(--soft); }
 .row li { margin-bottom: 4px; }
+.spark { margin-left: 12px; vertical-align: -3px; overflow: visible; }
+.spark polyline { fill: none; stroke: var(--dots); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
 .todo { color: var(--muted); font-style: italic; }
 
 /* Blog and Projects pages */

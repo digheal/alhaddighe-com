@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import Sparkline from "../components/Sparkline.astro";
 import Base from "../layouts/Base.astro";
 import { github, linkedin } from "../lib/links";
 import { formatMonth } from "../lib/format";
@@ -42,7 +43,7 @@ const projects = await newest("projects");
     projects.map((p) => (
       <div class="row">
         <span class="when">{formatMonth(p.data.date)}</span>
-        <div><a href={`/projects/${p.id}/`}>{p.data.title}</a></div>
+        <div><a href={`/projects/${p.id}/`}>{p.data.title}</a><Sparkline values={p.data.trend} /></div>
       </div>
     ))
   ) : (

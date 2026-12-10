@@ -21,6 +21,8 @@ const projects = defineCollection({
     summary: z.string(),
     github: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
+    trend: z.array(z.coerce.number()).default([]), // a few numbers for the small trend line
+
     draft: z.boolean().default(false),
   }),
 });
