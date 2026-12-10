@@ -55,7 +55,9 @@ body {
 .backdrop canvas { width: 100%; height: 100%; display: block; }
 body { position: relative; z-index: 0; }
 
-.page { max-width: 720px; margin: 0 auto; padding: 64px 32px 48px; }
+/* At least screen height, so the footer sits at the bottom of short pages. */
+.page { max-width: 720px; margin: 0 auto; padding: 64px 32px 48px; min-height: 100vh; display: flex; flex-direction: column; }
+.page main { flex: 1; }
 
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
@@ -82,20 +84,23 @@ h1 { font-weight: 400; font-size: 44px; line-height: 1.12; letter-spacing: -0.01
 /* GitHub and LinkedIn as small outlined buttons under the intro. */
 .top-links { display: flex; gap: 10px; margin: 20px 0 0; }
 .top.has-photo .top-links { grid-column: 1; }
-.button { display: inline-block; padding: 5px 14px 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 16px; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.button { display: inline-block; padding: 5px 14px 6px; border: 1px solid color-mix(in srgb, var(--text) 22%, var(--bg)); border-radius: 4px; font-size: 16px; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
 .button:hover { border-color: var(--accent); }
 /* Optional photo, set on the admin page. Sits to the right of the name and intro. */
 .top.has-photo { display: grid; grid-template-columns: 1fr 160px; column-gap: 40px; }
 .top.has-photo .photo { grid-column: 2; grid-row: 1 / span 2; }
 .top.has-photo h1, .top.has-photo .intro { grid-column: 1; }
 .photo { display: block; width: 160px; height: 200px; object-fit: cover; }
-h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted); margin: 56px 0 14px; }
+/* Section labels in spaced capitals, so they read as labels and not as another line of text. */
+h2 { font-weight: 400; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 56px 0 20px; }
 
 /* Rows with a date (or label) in the left margin */
-.row { display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 4px 0; }
-.row + .row { margin-top: 8px; }
+/* Spacing steps: 6px inside a row, 20px between rows, 56px between sections. */
+.row { display: grid; grid-template-columns: 130px 1fr; gap: 24px; }
+.row + .row { margin-top: 20px; }
 .when { color: var(--muted); font-size: 16px; padding-top: 2px; }
-.row p { margin: 2px 0 0; font-size: 17px; color: var(--soft); }
+.row p { margin: 6px 0 0; font-size: 17px; color: var(--soft); }
+.row .org { display: block; font-size: 17px; color: var(--muted); }
 .row ul { margin: 6px 0 0; padding-left: 18px; font-size: 17px; color: var(--soft); }
 .row li { margin-bottom: 4px; }
 .spark { margin-left: 12px; vertical-align: -3px; overflow: visible; }
@@ -142,12 +147,15 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 /* Empty home page sections fold up behind a small caret. */
 .empty summary { list-style: none; cursor: pointer; width: max-content; }
 .empty summary::-webkit-details-marker { display: none; }
-.empty summary h2::after { content: "›"; display: inline-block; margin-left: 8px; font-style: normal; transition: transform 0.2s; }
+.empty summary h2::after { content: "›"; display: inline-block; margin-left: 8px; font-size: 18px; line-height: 0; vertical-align: -1px; font-style: normal; transition: transform 0.2s; }
 .empty[open] summary h2::after { transform: rotate(90deg); }
 .empty:not([open]) summary h2 { margin-bottom: 0; }
+/* Two folded sections in a row sit closer together. */
+.empty:not([open]) + .empty summary h2 { margin-top: 24px; }
 
 /* Blog and Projects pages */
 .lead { font-size: 21px; color: var(--soft); margin: 0; }
+.lead + .row { margin-top: 48px; }
 
 /* A single post or project */
 .kicker { font-size: 16px; color: var(--muted); margin: 0 0 12px; }
@@ -155,7 +163,7 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 .article .lead { margin-bottom: 8px; }
 .article-links { font-size: 16px; color: var(--muted); margin: 16px 0 0; }
 .prose { margin-top: 40px; }
-.prose h2 { font-style: normal; font-weight: 600; font-size: 24px; color: var(--text); margin: 44px 0 12px; }
+.prose h2 { font-style: normal; font-weight: 600; font-size: 24px; text-transform: none; letter-spacing: normal; color: var(--text); margin: 44px 0 12px; }
 .prose h3 { font-weight: 600; font-size: 19px; margin: 32px 0 8px; }
 .prose p, .prose ul, .prose ol { margin: 0 0 20px; }
 .prose li { margin-bottom: 6px; }
@@ -180,5 +188,4 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
   .top.has-photo { display: block; }
   .photo { width: 96px; height: 120px; margin-bottom: 20px; }
   .row { grid-template-columns: 1fr; gap: 0; }
-  .row + .row { margin-top: 14px; }
 }
