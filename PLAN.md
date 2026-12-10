@@ -13,12 +13,13 @@ Alhad is non technical. Explain choices in plain language and give context when 
 
 ## Pages
 
-Layout modeled on simonmcintosh.com (layout and feel only, not its content). Two pages for now.
+Layout modeled on simonmcintosh.com (layout and feel only, not its content).
 
 | Page | Contents |
 |---|---|
 | About (home, `/`) | One page résumé. Name, tagline, short intro, experience rows that open on click, and a side column with education, skills, writing links, and interests. Roles at StopWaste (BayREN Green Labeling program manager) and CELI (Facilitation Coordinator) |
-| Writing (`/writing/`) | All posts, each on its own page |
+| Projects (`/projects/`) | Data analysis write ups. One Markdown file each in `src/content/projects/`, with chart images and a link to the GitHub repo |
+| Blog (`/blog/`) | Posts Alhad writes himself as Markdown files in `src/content/blog/` (see README) |
 
 Contact form and the grid mix widget can be added to the home page later.
 

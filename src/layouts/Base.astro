@@ -14,7 +14,8 @@ const {
 const path = Astro.url.pathname;
 const nav = [
   { href: "/", label: "About" },
-  { href: "/writing/", label: "Writing" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/blog/", label: "Blog" },
 ];
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 const year = new Date().getFullYear();
