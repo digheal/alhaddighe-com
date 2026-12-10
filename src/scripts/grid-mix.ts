@@ -25,6 +25,12 @@ export async function showGridMix(onClean: (share: number) => void) {
   }
   onClean(data.clean);
 
+  // Page tone: 1 when solar is near its midday high (about 40% of the mix or more), 0 at night.
+  // Saved so the next page opens in the same tone without a flash (see the head of Base.astro).
+  const sun = Math.min(1, (data.mix.find((g) => g.label === "Solar")?.share ?? 0) / 0.4).toFixed(2);
+  document.documentElement.style.setProperty("--sun", sun);
+  try { localStorage.setItem("sun", sun); } catch {}
+
   const box = document.querySelector<HTMLElement>(".grid-now");
   if (!box) return;
   const bar = box.querySelector(".grid-bar")!;
