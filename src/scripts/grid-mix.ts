@@ -57,6 +57,7 @@ export async function showGridMix(onClean: (share: number) => void) {
     `${data.top.toLowerCase()} leading at ${pct(top?.share ?? 0)}.` +
     (when ? ` Updated ${when}, from <a href="https://www.caiso.com/todays-outlook">CAISO</a>.` : "");
   box.hidden = false;
+  showBarLabels(box.querySelector(".grid-labels")!, data.mix); // after unhiding, so the label widths can be measured
 
   if (data.today?.length > 1) {
     drawDay(box.querySelector(".grid-chart")!, data);
@@ -66,6 +67,20 @@ export async function showGridMix(onClean: (share: number) => void) {
       if ((e.target as HTMLElement).closest("a")) return;
       box.classList.toggle("open");
     });
+  }
+}
+
+// Small labels under the bar, one per source. Each shows "Solar 55%" if that fits under its piece
+// of the bar, just "55%" if only that fits, and nothing if the piece is too thin.
+function showBarLabels(row: HTMLElement, mix: Mix["mix"]) {
+  for (const g of mix) {
+    const label = document.createElement("span");
+    label.style.flexGrow = String(g.share);
+    row.append(label);
+    for (const text of [`${g.label} ${pct(g.share)}`, pct(g.share), ""]) {
+      label.textContent = text;
+      if (label.scrollWidth <= label.clientWidth) break;
+    }
   }
 }
 
@@ -90,6 +105,10 @@ function drawDay(el: HTMLElement, data: Mix) {
   });
   const now = x(rows[rows.length - 1][0]);
   svg += `<rect class="later" x="${now}" width="${W - now}" height="${H}"/>`;
+  // Faint lines at 25%, 50% and 75% of the mix, labelled on the right where the day hasn't happened yet.
+  [0.25, 0.5, 0.75].forEach((v) => {
+    svg += `<line class="guide" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${W - 4}" y="${y(v) - 4}" text-anchor="end">${pct(v)}</text>`;
+  });
   svg += `<line x1="${now}" x2="${now}" y2="${H}"/><text class="now" x="${now + 5}" y="12">now</text>`;
   [["12 am", 0], ["6 am", 0.25], ["noon", 0.5], ["6 pm", 0.75], ["midnight", 1]].forEach(([l, f], i, all) => {
     const anchor = i === 0 ? "start" : i === all.length - 1 ? "end" : "middle";
@@ -101,7 +120,9 @@ function drawDay(el: HTMLElement, data: Mix) {
   const shown = data.groups.filter((_, k) => rows.some((r) => r[2][k] > 0));
   el.innerHTML =
     `<svg viewBox="0 0 ${W} ${H + 24}" role="img" aria-label="California's power mix today">${svg}</svg>` +
-    `<p class="grid-legend">${shown.map((l) => `<span data-source="${l}"><i></i>${l}</span>`).join("")}</p>` +
+    `<p class="grid-legend">${shown
+      .map((l) => `<span data-source="${l}"><i></i>${l} <b>${pct(rows[rows.length - 1][2][data.groups.indexOf(l)])}</b></span>`)
+      .join("")}</p>` +
     `<p class="grid-day">Today so far. Cleanest at ${clock(best[0])} (${pct(best[1])}), least clean at ${clock(worst[0])} (${pct(worst[1])}).</p>`;
 }
 

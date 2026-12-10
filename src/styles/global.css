@@ -101,6 +101,8 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 .site-header + .grid-now { margin: -36px 0 56px; }
 .grid-bar { display: flex; gap: 2px; height: 6px; }
 .grid-bar span { flex-basis: 0; min-width: 2px; background: var(--c, var(--muted)); }
+.grid-labels { display: flex; gap: 2px; margin-top: 4px; font-size: 12px; line-height: 1.3; color: var(--muted); font-variant-numeric: lining-nums; }
+.grid-labels span { flex-basis: 0; min-width: 2px; padding-right: 4px; overflow: hidden; white-space: nowrap; }
 /* One color per source, shared by the bar, the chart and its legend. */
 [data-source="Solar"] { --c: #d9a23a; }
 [data-source="Wind"] { --c: #6fa0c8; }
@@ -127,6 +129,8 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 .grid-chart text.now { fill: var(--text); }
 .grid-legend { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 .grid-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; background: var(--c); }
+.grid-legend b { font-weight: 400; color: var(--text); font-variant-numeric: lining-nums; }
+.grid-chart line.guide { stroke: var(--bg); stroke-width: 1; opacity: 0.6; }
 .grid-day { margin: 6px 0 0; font-size: 14px; color: var(--muted); font-style: italic; }
 @media (max-width: 600px) { .grid-chart text { font-size: 20px; } } /* the chart shrinks on phones, so its labels start bigger */
 .todo { color: var(--muted); font-style: italic; }
