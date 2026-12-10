@@ -15,6 +15,8 @@ education:
   - when: Year
     title: Degree to add
     school: School
+photo: ""
+resume: ""
 offHours: Vintage audio, camping, cooking
 github: https://github.com/digheal
 linkedin: ""

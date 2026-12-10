@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import Sparkline from "../components/Sparkline.astro";
 import Base from "../layouts/Base.astro";
 import { github, linkedin } from "../lib/links";
 import { formatMonth } from "../lib/format";
@@ -7,7 +8,7 @@ import * as home from "../data/home.md";
 
 // The words on this page live in src/data/home.md. Edit them on the admin page
 // at app.pagescms.org, or in that file directly.
-const { jobs = [], education = [], offHours } = home.frontmatter;
+const { jobs = [], education = [], offHours, photo, resume } = home.frontmatter;
 const Intro = home.Content;
 
 // Newest blog posts and projects, pulled from the Markdown files in src/content/.
@@ -19,8 +20,11 @@ const posts = await newest("blog");
 const projects = await newest("projects");
 ---
 <Base>
-  <h1>{home.frontmatter.name}</h1>
-  <div class="intro"><Intro /></div>
+  <div class={photo ? "top has-photo" : "top"}>
+    {photo && <img class="photo" src={photo} alt={`Photo of ${home.frontmatter.name}`} width="160" height="200" />}
+    <h1>{home.frontmatter.name}</h1>
+    <div class="intro"><Intro /></div>
+  </div>
 
   <h2>Work</h2>
   {jobs.map((job: any) => (
@@ -39,7 +43,7 @@ const projects = await newest("projects");
     projects.map((p) => (
       <div class="row">
         <span class="when">{formatMonth(p.data.date)}</span>
-        <div><a href={`/projects/${p.id}/`}>{p.data.title}</a></div>
+        <div><a href={`/projects/${p.id}/`}>{p.data.title}</a><Sparkline values={p.data.trend} /></div>
       </div>
     ))
   ) : (
@@ -76,7 +80,7 @@ const projects = await newest("projects");
   <div class="row">
     <span class="when">Find me</span>
     <div>
-      <a href={github}>GitHub</a>{linkedin && <>, <a href={linkedin}>LinkedIn</a></>}
+      <a href={github}>GitHub</a>{linkedin && <>, <a href={linkedin}>LinkedIn</a></>}{resume && <>, <a href={resume} download>Résumé (PDF)</a></>}
     </div>
   </div>
   <div class="row">

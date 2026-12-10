@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import Sparkline from "../../components/Sparkline.astro";
 import Base from "../../layouts/Base.astro";
 import { formatMonth } from "../../lib/format";
 import { github } from "../../lib/links";
@@ -20,7 +21,7 @@ const projects = (await getCollection("projects", (p) => !p.data.draft)).sort(
       <div class="row">
         <span class="when">{formatMonth(p.data.date)}</span>
         <div>
-          <a href={`/projects/${p.id}/`}>{p.data.title}</a>
+          <a href={`/projects/${p.id}/`}>{p.data.title}</a><Sparkline values={p.data.trend} />
           <p>{p.data.summary}{p.data.tags.length > 0 && <span class="when"> · {p.data.tags.join(", ")}</span>}</p>
         </div>
       </div>

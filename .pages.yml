@@ -63,6 +63,14 @@ content:
             label: School
             type: string
             required: true
+      - name: photo
+        label: Photo (shows beside your intro; leave empty to hide)
+        type: image
+      - name: resume
+        label: Résumé PDF (adds a download link; leave empty to hide)
+        type: file
+        options:
+          extensions: [pdf]
       - name: offHours
         label: Off hours
         type: string
@@ -138,6 +146,10 @@ content:
       - name: tags
         label: Tags (for example Python)
         type: string
+        list: true
+      - name: trend
+        label: Trend line (optional, 5 to 12 numbers that show the shape of your data, oldest first)
+        type: number
         list: true
       - name: draft
         label: Draft (hidden from the site while checked)

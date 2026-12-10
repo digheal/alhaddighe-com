@@ -1,0 +1,17 @@
+---
+// A tiny line chart showing the shape of a project's data. Numbers come from the
+// project's "trend" field. Shows nothing when there are fewer than two numbers.
+interface Props { values?: number[] }
+const { values = [] } = Astro.props;
+const w = 72, h = 18, pad = 2;
+const min = Math.min(...values), max = Math.max(...values);
+const range = max - min || 1;
+const points = values
+  .map((v, i) => `${((i / (values.length - 1)) * w).toFixed(1)},${(h - pad - ((v - min) / range) * (h - pad * 2)).toFixed(1)}`)
+  .join(" ");
+---
+{values.length > 1 && (
+  <svg class="spark" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+    <polyline points={points} />
+  </svg>
+)}
