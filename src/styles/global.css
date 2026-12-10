@@ -76,6 +76,8 @@ strong, b { font-weight: 600; }
 .site-footer { margin-top: 88px; font-size: 15px; color: var(--muted); }
 .site-footer p { margin: 0; }
 .colophon { font-style: italic; }
+/* Small link to the admin page (Pages CMS). Editing needs a GitHub login with access to this repo. */
+.colophon .edit { margin-left: 6px; text-decoration: none; }
 
 /* Headings and intro */
 h1 { font-weight: 400; font-size: 44px; line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 20px; }
