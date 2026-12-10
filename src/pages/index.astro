@@ -37,7 +37,8 @@ const projects = await newest("projects");
     <div class="row">
       <span class="when">{job.when}</span>
       <div>
-        <b>{job.role}</b>, {job.org}
+        <b>{job.role}</b>
+        <span class="org">{job.org}</span>
         {job.summary && <p>{job.summary}</p>}
         {job.points?.length > 0 && <ul>{job.points.map((p: string) => <li>{p}</li>)}</ul>}
       </div>
@@ -93,15 +94,18 @@ const projects = await newest("projects");
     </div>
   ))}
 
-  <h2>Elsewhere</h2>
-  <div class="row">
-    <span class="when">Find me</span>
-    <div>
-      <a href={github}>GitHub</a>{linkedin && <>, <a href={linkedin}>LinkedIn</a></>}{resume && <>, <a href={resume} download>Résumé (PDF)</a></>}
+  {/* GitHub and LinkedIn are the buttons at the top. This section shows only once there's a résumé or off-hours text. */}
+  {(resume || offHours) && <h2>Elsewhere</h2>}
+  {resume && (
+    <div class="row">
+      <span class="when">Résumé</span>
+      <div><a href={resume} download>Download (PDF)</a></div>
     </div>
-  </div>
-  <div class="row">
-    <span class="when">Off hours</span>
-    <div>{offHours}</div>
-  </div>
+  )}
+  {offHours && (
+    <div class="row">
+      <span class="when">Off hours</span>
+      <div>{offHours}</div>
+    </div>
+  )}
 </Base>

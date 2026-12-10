@@ -15,7 +15,6 @@ const projects = (await getCollection("projects", (p) => !p.data.draft)).sort(
     Things I've dug into with public energy data. The code for each one is on <a href={github}>GitHub</a>.
   </p>
 
-  <h2>All projects</h2>
   {projects.length > 0 ? (
     projects.map((p) => (
       <div class="row">
