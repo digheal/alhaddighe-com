@@ -81,7 +81,9 @@ async function gridResponse(request, ctx) {
 
   let body, status = 200;
   try {
-    const res = await fetch(SOURCE, { headers: { "User-Agent": "alhaddighe.com grid widget" } });
+    // no-store: Cloudflare caches .csv files it fetches by default, which froze the data for hours.
+    // This helper already keeps its own 5 minute copy, so always ask CAISO for the latest file.
+    const res = await fetch(SOURCE, { cache: "no-store", headers: { "User-Agent": "alhaddighe.com grid widget" } });
     if (!res.ok) throw new Error(`CAISO answered ${res.status}`);
     const data = parseFuelMix(await res.text());
     if (!data) throw new Error("No usable row in the CAISO file");
