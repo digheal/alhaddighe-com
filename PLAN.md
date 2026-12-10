@@ -13,11 +13,11 @@ Alhad is non technical. Explain choices in plain language and give context when 
 
 ## Pages
 
-Layout modeled on simonmcintosh.com (layout and feel only, not its content).
+Quiet document style, chosen by Alhad in December 2026: one serif typeface (Source Serif 4), one narrow column, dates in a left margin, no tags, icons or boxes. Dark mode follows the visitor's device.
 
 | Page | Contents |
 |---|---|
-| About (home, `/`) | One page résumé. Name, tagline, short intro, experience rows that open on click, and a side column with education, skills, writing links, and interests. Roles at StopWaste (BayREN Green Labeling program manager) and CELI (Facilitation Coordinator) |
+| About (home, `/`) | Name, short intro, then Work, Projects, Writing, Education and Elsewhere as dated rows. Roles at StopWaste (BayREN Green Labeling program manager) and CELI (Facilitation Coordinator) |
 | Projects (`/projects/`) | Data analysis write ups. One Markdown file each in `src/content/projects/`, with chart images and a link to the GitHub repo |
 | Blog (`/blog/`) | Posts Alhad writes himself as Markdown files in `src/content/blog/` (see README) |
 

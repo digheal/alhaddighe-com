@@ -33,55 +33,25 @@ const year = new Date().getFullYear();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
     />
-    <script is:inline>
-      // Apply the saved light/dark choice before the page paints, so it never flashes.
-      const saved = localStorage.getItem("theme");
-      if (saved) document.documentElement.dataset.theme = saved;
-    </script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap header-inner">
+    <div class="page">
+      <header class="site-header">
         <a class="brand" href="/">Alhad Dighe</a>
         <nav aria-label="Main">
-          <ul>
-            {nav.map((item) => (
-              <li>
-                <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
+          {nav.map((item) => (
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+          ))}
         </nav>
-        <button class="theme-toggle" type="button" aria-label="Switch light or dark mode">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.5" fill="currentColor" />
-            <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-            </g>
-          </svg>
-        </button>
-      </div>
-    </header>
+      </header>
 
-    <main class="wrap">
-      <slot />
-    </main>
+      <main>
+        <slot />
+      </main>
 
-    <footer class="site-footer">
-      <div class="wrap">© {year} Alhad Dighe</div>
-    </footer>
-
-    <script is:inline>
-      document.querySelector(".theme-toggle").addEventListener("click", () => {
-        const root = document.documentElement;
-        const dark = root.dataset.theme
-          ? root.dataset.theme === "dark"
-          : matchMedia("(prefers-color-scheme: dark)").matches;
-        root.dataset.theme = dark ? "light" : "dark";
-        localStorage.setItem("theme", root.dataset.theme);
-      });
-    </script>
+      <footer class="site-footer">© {year} Alhad Dighe</footer>
+    </div>
   </body>
 </html>
