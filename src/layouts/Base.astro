@@ -73,8 +73,10 @@ const updated = now.toLocaleDateString("en-US", { year: "numeric", month: "short
     </div>
     <script>
       import { startGridDots } from "../scripts/grid-dots";
+      import { showGridMix } from "../scripts/grid-mix";
       const box = document.querySelector<HTMLElement>(".backdrop")!;
-      startGridDots(box, box.querySelector("canvas")!);
+      const dots = startGridDots(box, box.querySelector("canvas")!);
+      showGridMix((clean) => dots.setClean(clean));
     </script>
   </body>
 </html>

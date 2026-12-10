@@ -3,6 +3,8 @@
 // The dots fade out as they get close to the text column so they never sit behind words.
 // They stop when the grid is off screen or the tab is hidden, and never start for
 // visitors who have "reduce motion" turned on.
+// setClean() ties them to California's grid: the cleaner the grid right now,
+// the more dots there are and the faster they move.
 
 const CELL = 24; // must match the grid size in global.css
 const SPEED = 36; // pixels per second, slow on purpose
@@ -13,9 +15,14 @@ const FADE = 140; // distance over which dots fade back in beside the column
 interface Dot { x: number; y: number; dx: number; dy: number; age: number; life: number; trail: [number, number][] }
 
 export function startGridDots(box: HTMLElement, canvas: HTMLCanvasElement) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const off = { setClean(_share: number) {} };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return off;
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) return off;
+
+  // 0.5 means "no grid data yet": a middling number of dots at a middling speed.
+  let clean = 0.5;
+  const speed = () => SPEED * (0.6 + clean * 0.8);
 
   let w = 0, h = 0, dots: Dot[] = [];
   let running = false, onScreen = true, raf = 0, last = 0;
@@ -34,8 +41,8 @@ export function startGridDots(box: HTMLElement, canvas: HTMLCanvasElement) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // Only the space beside the text column gets dots, so narrow screens get few or none.
     const side = Math.max(0, w / 2 - CLEAR);
-    const count = Math.round((side * 2 * h) / 16000);
-    dots = Array.from({ length: Math.min(count, 20) }, () => { const d = spawn(); d.age = Math.random() * d.life; return d; });
+    const count = Math.round(((side * 2 * h) / 16000) * (0.5 + clean));
+    dots = Array.from({ length: Math.min(count, 24) }, () => { const d = spawn(); d.age = Math.random() * d.life; return d; });
   };
 
   // How visible a point is: 0 inside the text column, rising to 1 beside it.
@@ -72,7 +79,7 @@ export function startGridDots(box: HTMLElement, canvas: HTMLCanvasElement) {
 
     dots.forEach((d, i) => {
       d.age += dt;
-      advance(d, SPEED * dt);
+      advance(d, speed() * dt);
       if (d.age > d.life || d.x < -CELL || d.x > w + CELL || d.y < -CELL || d.y > h + CELL) dots[i] = d = spawn();
       d.trail.push([d.x + 0.5, d.y + 0.5]);
       if (d.trail.length > TRAIL) d.trail.shift();
@@ -102,4 +109,11 @@ export function startGridDots(box: HTMLElement, canvas: HTMLCanvasElement) {
   document.addEventListener("visibilitychange", update);
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; update(); }).observe(box);
   update();
+
+  return {
+    setClean(share: number) {
+      clean = Math.min(1, Math.max(0, share));
+      resize();
+    },
+  };
 }

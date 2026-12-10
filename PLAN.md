@@ -41,6 +41,7 @@ Browser CMS at alhaddighe.com/admin (Sveltia CMS or Decap CMS), GitHub login via
 
 - Astro, static output. Move to the latest Astro (7.x) at the start of Phase 2.
 - Hosted on Cloudflare Workers with static assets. Workers Builds deploys every push to `main` (`npm run build`, then `npx wrangler deploy`). Other branches get preview links via `npx wrangler preview`.
+- `src/worker.js` serves `/api/grid` (live CAISO grid mix, cached 5 min) and hands every other request to the static files. "Clean" means solar, wind, geothermal, biomass, biogas, small and large hydro, and nuclear. The share also sets how many grid dots move and how fast.
 - Cloudflare Web Analytics is on.
 - Should cost $0 a month beyond the domain.
 
