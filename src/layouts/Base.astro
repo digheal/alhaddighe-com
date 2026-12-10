@@ -37,6 +37,7 @@ const year = new Date().getFullYear();
     />
   </head>
   <body>
+    <div class="backdrop" aria-hidden="true"><canvas></canvas></div>
     <div class="page">
       <header class="site-header">
         <a class="brand" href="/">Alhad Dighe</a>
@@ -53,5 +54,10 @@ const year = new Date().getFullYear();
 
       <footer class="site-footer">© {year} Alhad Dighe</footer>
     </div>
+    <script>
+      import { startGridDots } from "../scripts/grid-dots";
+      const box = document.querySelector<HTMLElement>(".backdrop")!;
+      startGridDots(box, box.querySelector("canvas")!);
+    </script>
   </body>
 </html>
