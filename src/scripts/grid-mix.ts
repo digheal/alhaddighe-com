@@ -139,6 +139,6 @@ function tintIcon(clean: number) {
   const fg = t > 0.55 ? "#fdfcfa" : "#1d1b18";
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="${bg}"/>` +
-    `<text x="16" y="22.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="${fg}">AD</text></svg>`;
+    `<text x="16" y="22.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="${fg}">AD</text></svg>`;
   link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
