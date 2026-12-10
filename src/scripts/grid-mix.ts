@@ -1,8 +1,16 @@
 // Reads California's current power mix from /api/grid (see src/worker.js) and
-// fills in the thin bar and line under the intro on the home page, if it is there.
+// fills in the thin bar, its line, and the chart of the day so far.
+// It also tints the tab icon greener when the grid is cleaner.
 // If the data can't be loaded, everything stays hidden.
 
-interface Mix { time: string | null; clean: number; top: string; mix: { label: string; share: number }[] }
+interface Mix {
+  time: string | null;
+  clean: number;
+  top: string;
+  mix: { label: string; share: number }[];
+  groups: string[];
+  today: [string, number, number[]][]; // time, clean share, share of each group
+}
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -30,6 +38,7 @@ export async function showGridMix(onClean: (share: number) => void) {
   const sun = Math.min(1, (data.mix.find((g) => g.label === "Solar")?.share ?? 0) / 0.4).toFixed(2);
   document.documentElement.style.setProperty("--sun", sun);
   try { localStorage.setItem("sun", sun); } catch {}
+  tintIcon(data.clean);
 
   const box = document.querySelector<HTMLElement>(".grid-now");
   if (!box) return;
@@ -48,4 +57,64 @@ export async function showGridMix(onClean: (share: number) => void) {
     `${data.top.toLowerCase()} leading at ${pct(top?.share ?? 0)}.` +
     (when ? ` Updated ${when}, from <a href="https://www.caiso.com/todays-outlook">CAISO</a>.` : "");
   box.hidden = false;
+
+  if (data.today?.length > 1) {
+    drawDay(box.querySelector(".grid-chart")!, data);
+    box.classList.add("has-chart");
+    // Hover opens it on a computer (see global.css); a tap or click pins it open or shut.
+    box.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) return;
+      box.classList.toggle("open");
+    });
+  }
+}
+
+const minutes = (t: string) => {
+  const m = t.match(/(\d{1,2}):(\d{2})/);
+  return m ? +m[1] * 60 + +m[2] : 0;
+};
+
+// A stacked area chart of the day so far, midnight to midnight, with a "now" line.
+function drawDay(el: HTMLElement, data: Mix) {
+  const W = 600, H = 150, x = (t: string) => (minutes(t) / 1440) * W, y = (v: number) => H - v * H;
+  const rows = data.today;
+  let svg = "";
+  let base = rows.map(() => 0);
+  data.groups.forEach((label, k) => {
+    const top = rows.map((r, i) => base[i] + r[2][k]);
+    if (top.every((v, i) => v === base[i])) return;
+    const up = rows.map((r, i) => `${x(r[0]).toFixed(1)},${y(top[i]).toFixed(1)}`);
+    const down = rows.map((r, i) => `${x(r[0]).toFixed(1)},${y(base[i]).toFixed(1)}`).reverse();
+    svg += `<path data-source="${label}" d="M${up.join("L")}L${down.join("L")}Z"/>`;
+    base = top;
+  });
+  const now = x(rows[rows.length - 1][0]);
+  svg += `<rect class="later" x="${now}" width="${W - now}" height="${H}"/>`;
+  svg += `<line x1="${now}" x2="${now}" y2="${H}"/><text class="now" x="${now + 5}" y="12">now</text>`;
+  [["12 am", 0], ["6 am", 0.25], ["noon", 0.5], ["6 pm", 0.75], ["midnight", 1]].forEach(([l, f], i, all) => {
+    const anchor = i === 0 ? "start" : i === all.length - 1 ? "end" : "middle";
+    svg += `<text x="${+f * W}" y="${H + 18}" text-anchor="${anchor}">${l}</text>`;
+  });
+
+  const best = rows.reduce((a, b) => (b[1] > a[1] ? b : a));
+  const worst = rows.reduce((a, b) => (b[1] < a[1] ? b : a));
+  const shown = data.groups.filter((_, k) => rows.some((r) => r[2][k] > 0));
+  el.innerHTML =
+    `<svg viewBox="0 0 ${W} ${H + 24}" role="img" aria-label="California's power mix today">${svg}</svg>` +
+    `<p class="grid-legend">${shown.map((l) => `<span data-source="${l}"><i></i>${l}</span>`).join("")}</p>` +
+    `<p class="grid-day">Today so far. Cleanest at ${clock(best[0])} (${pct(best[1])}), least clean at ${clock(worst[0])} (${pct(worst[1])}).</p>`;
+}
+
+// Option A from the mockup: the AD tab icon tints from paper white (30% clean or less) to green (90% or more).
+function tintIcon(clean: number) {
+  const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (!link) return;
+  const t = Math.min(1, Math.max(0, (clean - 0.3) / 0.6));
+  const mixc = (a: number[], b: number[]) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+  const bg = mixc([253, 252, 250], [63, 138, 85]);
+  const fg = t > 0.55 ? "#fdfcfa" : "#1d1b18";
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="${bg}"/>` +
+    `<text x="16" y="22.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="${fg}">AD</text></svg>`;
+  link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }

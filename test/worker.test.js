@@ -18,6 +18,9 @@ test("uses the last filled row and counts clean sources", () => {
   assert.equal(mix.clean, Math.round((16100 / 21600) * 1000) / 1000);
   assert.equal(mix.top, "Solar");
   assert.ok(!mix.mix.some((g) => g.label === "Batteries"), "charging batteries are left out");
+  // The day so far: both filled rows, in time order, with shares in the same order as groups.
+  assert.deepEqual(mix.today.map((r) => r[0]), ["13:05", "13:10"]);
+  assert.equal(mix.today[1][2][mix.groups.indexOf("Solar")], Math.round((10000 / 21600) * 1000) / 1000);
 });
 
 test("handles the column names gridstatus shows too", () => {

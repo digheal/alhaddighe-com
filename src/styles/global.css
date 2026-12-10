@@ -100,18 +100,35 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 .top.has-photo .grid-now { grid-column: 1; }
 .site-header + .grid-now { margin: -36px 0 56px; }
 .grid-bar { display: flex; gap: 2px; height: 6px; }
-.grid-bar span { flex-basis: 0; min-width: 2px; background: var(--muted); }
-.grid-bar [data-source="Solar"] { background: #d9a23a; }
-.grid-bar [data-source="Wind"] { background: #6fa0c8; }
-.grid-bar [data-source="Hydro"] { background: #2f6fb3; }
-.grid-bar [data-source="Nuclear"] { background: #b9b2a6; }
-.grid-bar [data-source="Geothermal and bio"] { background: #8aa38f; }
-.grid-bar [data-source="Batteries"] { background: #7c6fb0; }
-.grid-bar [data-source="Natural gas"] { background: #a39b8f; }
-.grid-bar [data-source="Imports"] { background: #d8d2c8; }
-.grid-bar [data-source="Other"] { background: #6b655c; }
+.grid-bar span { flex-basis: 0; min-width: 2px; background: var(--c, var(--muted)); }
+/* One color per source, shared by the bar, the chart and its legend. */
+[data-source="Solar"] { --c: #d9a23a; }
+[data-source="Wind"] { --c: #6fa0c8; }
+[data-source="Hydro"] { --c: #2f6fb3; }
+[data-source="Nuclear"] { --c: #b9b2a6; }
+[data-source="Geothermal and bio"] { --c: #8aa38f; }
+[data-source="Batteries"] { --c: #7c6fb0; }
+[data-source="Natural gas"] { --c: #a39b8f; }
+[data-source="Imports"] { --c: #d8d2c8; }
+[data-source="Other"] { --c: #6b655c; }
 .grid-text { margin: 10px 0 0; font-size: 16px; color: var(--muted); font-style: italic; }
 .grid-clean { font-style: normal; color: var(--text); }
+/* The chart of the day so far: a small card that floats below the line, so nothing moves. */
+.grid-now { position: relative; }
+.grid-now.has-chart { cursor: pointer; }
+.grid-chart { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 2; margin-top: 12px; padding: 16px 16px 10px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08); cursor: default; }
+.grid-now.open .grid-chart { display: block; }
+@media (hover: hover) { .grid-now.has-chart:hover .grid-chart { display: block; } }
+.grid-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.grid-chart path { fill: var(--c); }
+.grid-chart .later { fill: var(--line); opacity: 0.35; }
+.grid-chart line { stroke: var(--text); stroke-width: 1.5; }
+.grid-chart text { font-size: 12px; font-style: italic; fill: var(--muted); }
+.grid-chart text.now { fill: var(--text); }
+.grid-legend { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.grid-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; background: var(--c); }
+.grid-day { margin: 6px 0 0; font-size: 14px; color: var(--muted); font-style: italic; }
+@media (max-width: 600px) { .grid-chart text { font-size: 20px; } } /* the chart shrinks on phones, so its labels start bigger */
 .todo { color: var(--muted); font-style: italic; }
 /* Empty home page sections fold up behind a small caret. */
 .empty summary { list-style: none; cursor: pointer; width: max-content; }
