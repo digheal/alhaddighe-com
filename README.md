@@ -6,6 +6,8 @@ Personal site for Alhad Dighe. Built with Astro, hosted on Cloudflare Workers.
 
 Cloudflare watches this repo. Every push to `main` runs `npm run build` and then `npx wrangler deploy`.
 
+Pages are static files. The one exception is `/api/grid`, handled by `src/worker.js`. It fetches California's current fuel mix from CAISO (https://www.caiso.com/outlook/current/fuelsource.csv), caches it for 5 minutes, and the home page shows it as a thin bar under the intro. If CAISO is down the bar stays hidden. Tests: `npm test`.
+
 ## Editing the site (admin page)
 
 The easy way to change anything is the admin page at https://app.pagescms.org. Sign in with GitHub, open this repo, and you get simple forms for the home page (intro, jobs, education, links), blog posts and projects. Press Save and the site updates in a few minutes. Pictures you upload go in `public/images/`.

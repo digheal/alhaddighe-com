@@ -88,6 +88,22 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 .row li { margin-bottom: 4px; }
 .spark { margin-left: 12px; vertical-align: -3px; overflow: visible; }
 .spark polyline { fill: none; stroke: var(--dots); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+/* California's live grid mix, under the intro on the home page */
+.grid-now { margin: 28px 0 0; }
+.top.has-photo .grid-now { grid-column: 1; }
+.grid-bar { display: flex; gap: 2px; height: 6px; }
+.grid-bar span { flex-basis: 0; min-width: 2px; background: var(--muted); }
+.grid-bar [data-source="Solar"] { background: #d9a23a; }
+.grid-bar [data-source="Wind"] { background: #6fa0c8; }
+.grid-bar [data-source="Hydro"] { background: #2f6fb3; }
+.grid-bar [data-source="Nuclear"] { background: #b9b2a6; }
+.grid-bar [data-source="Geothermal and bio"] { background: #8aa38f; }
+.grid-bar [data-source="Batteries"] { background: #7c6fb0; }
+.grid-bar [data-source="Natural gas"] { background: #a39b8f; }
+.grid-bar [data-source="Imports"] { background: #d8d2c8; }
+.grid-bar [data-source="Other"] { background: #6b655c; }
+.grid-text { margin: 10px 0 0; font-size: 16px; color: var(--muted); font-style: italic; }
+.grid-clean { font-style: normal; color: var(--text); }
 .todo { color: var(--muted); font-style: italic; }
 
 /* Blog and Projects pages */

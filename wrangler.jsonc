@@ -1,7 +1,10 @@
 {
   "name": "alhaddighe-com",
+  // Small helper for /api/grid (California grid mix). Every other request is served from dist/.
+  "main": "src/worker.js",
   "compatibility_date": "2026-06-01",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS"
   }
 }
