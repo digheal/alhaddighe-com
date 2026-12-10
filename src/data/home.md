@@ -16,7 +16,7 @@ education:
     title: Environmental Studies and Biology
     school: University of California Santa Cruz
 github: https://github.com/digheal
-linkedin: https://www.linkedin.com/in/alhadd/
+linkedin: https://www.linkedin.com/in/alhadd
 ---
 Energy nerd, policy wonk, and local government enthusiast. Currently at StopWaste working on Bay Area-wide energy efficiency programs.
 
