@@ -81,8 +81,9 @@ strong, b { font-weight: 600; }
 
 /* Headings and intro */
 h1 { font-weight: 400; font-size: 44px; line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 20px; }
-.intro { font-size: 21px; margin: 0 0 8px; }
+.intro { font-size: 21px; line-height: 1.45; margin: 0 0 8px; }
 .intro p { margin: 0; }
+.intro p + p { margin-top: 10px; } /* a second intro line, like a fellowship, sits a little apart */
 /* GitHub and LinkedIn as small outlined buttons under the intro. */
 .top-links { display: flex; gap: 10px; margin: 20px 0 0; }
 .top.has-photo .top-links { grid-column: 1; }

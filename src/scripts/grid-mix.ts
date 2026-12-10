@@ -57,7 +57,10 @@ export async function showGridMix(onClean: (share: number) => void) {
     `${data.top.toLowerCase()} leading at ${pct(top?.share ?? 0)}.` +
     (when ? ` Updated ${when}, from <a href="https://www.caiso.com/todays-outlook">CAISO</a>.` : "");
   box.hidden = false;
-  showBarLabels(box.querySelector(".grid-labels")!, data.mix); // after unhiding, so the label widths can be measured
+  // After unhiding and after the web font loads, so the label widths are measured in the real font.
+  // Measured too early, in the fallback font, labels overlap or get cut off.
+  await document.fonts.ready;
+  showBarLabels(box.querySelector(".grid-labels")!, data.mix);
 
   if (data.today?.length > 1) {
     drawDay(box.querySelector(".grid-chart")!, data);
