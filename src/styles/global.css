@@ -147,7 +147,7 @@ h2 { font-weight: 400; font-size: 13px; text-transform: uppercase; letter-spacin
 /* Empty home page sections fold up behind a small caret. */
 .empty summary { list-style: none; cursor: pointer; width: max-content; }
 .empty summary::-webkit-details-marker { display: none; }
-.empty summary h2::after { content: "›"; display: inline-block; margin-left: 8px; font-style: normal; transition: transform 0.2s; }
+.empty summary h2::after { content: "›"; display: inline-block; margin-left: 8px; font-size: 18px; line-height: 0; vertical-align: -1px; font-style: normal; transition: transform 0.2s; }
 .empty[open] summary h2::after { transform: rotate(90deg); }
 .empty:not([open]) summary h2 { margin-bottom: 0; }
 /* Two folded sections in a row sit closer together. */

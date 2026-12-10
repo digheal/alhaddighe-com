@@ -90,7 +90,7 @@ const projects = await newest("projects");
   {education.map((e: any) => (
     <div class="row">
       <span class="when">{e.when}</span>
-      <div><b>{e.title}</b>, {e.school}</div>
+      <div><b>{e.title}</b><span class="org">{e.school}</span></div>
     </div>
   ))}
 
