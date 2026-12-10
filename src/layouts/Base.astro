@@ -57,7 +57,8 @@ const updated = now.toLocaleDateString("en-US", { year: "numeric", month: "short
     <div class="backdrop" aria-hidden="true"><canvas></canvas></div>
     <div class="page">
       <header class="site-header">
-        <a class="brand" href="/">Alhad Dighe</a>
+        {/* The home page already shows the name as its big heading, so the corner name shows on other pages only. */}
+        {path !== "/" && <a class="brand" href="/">Alhad Dighe</a>}
         <nav aria-label="Main">
           {nav.map((item) => (
             <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
