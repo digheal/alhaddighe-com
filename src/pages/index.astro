@@ -3,30 +3,12 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { github, linkedin } from "../lib/links";
 import { formatMonth } from "../lib/format";
+import * as home from "../data/home.md";
 
-// Edit the words on the home page here. Anything in italics on the page is a placeholder.
-const jobs = [
-  {
-    when: "Dates to add",
-    role: "Program Manager",
-    org: "StopWaste",
-    summary: "BayREN Green Labeling. A sentence or two on what the program does and what you own.",
-    points: [], // add 2 to 4 short bullet points, e.g. "Grew the program from X to Y homes"
-  },
-  {
-    when: "Dates to add",
-    role: "Facilitation Coordinator",
-    org: "Clean Energy Leadership Institute",
-    summary: "",
-    points: [],
-  },
-];
-
-const education = [
-  { when: "Year", title: "Degree to add", school: "School" },
-];
-
-const offHours = "Vintage audio, camping, cooking";
+// The words on this page live in src/data/home.md. Edit them on the admin page
+// at app.pagescms.org, or in that file directly.
+const { jobs = [], education = [], offHours } = home.frontmatter;
+const Intro = home.Content;
 
 // Newest blog posts and projects, pulled from the Markdown files in src/content/.
 const newest = async (name: "blog" | "projects") =>
@@ -37,21 +19,17 @@ const posts = await newest("blog");
 const projects = await newest("projects");
 ---
 <Base>
-  <h1>Alhad Dighe</h1>
-  <p class="intro">
-    I manage energy efficiency and electrification programs in Oakland. I run BayREN Green
-    Labeling at StopWaste and coordinate facilitation for the Clean Energy Leadership Institute.
-    On the side I dig into public energy data and <a href="/projects/">write it up</a>.
-  </p>
+  <h1>{home.frontmatter.name}</h1>
+  <div class="intro"><Intro /></div>
 
   <h2>Work</h2>
-  {jobs.map((job) => (
+  {jobs.map((job: any) => (
     <div class="row">
       <span class="when">{job.when}</span>
       <div>
         <b>{job.role}</b>, {job.org}
         {job.summary && <p>{job.summary}</p>}
-        {job.points.length > 0 && <ul>{job.points.map((p) => <li>{p}</li>)}</ul>}
+        {job.points?.length > 0 && <ul>{job.points.map((p: string) => <li>{p}</li>)}</ul>}
       </div>
     </div>
   ))}
@@ -87,7 +65,7 @@ const projects = await newest("projects");
   )}
 
   <h2>Education</h2>
-  {education.map((e) => (
+  {education.map((e: any) => (
     <div class="row">
       <span class="when">{e.when}</span>
       <div><b>{e.title}</b>, {e.school}</div>
