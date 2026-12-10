@@ -46,7 +46,7 @@ Browser CMS at alhaddighe.com/admin (Sveltia CMS or Decap CMS), GitHub login via
 
 ## Password lock
 
-Removed in December 2026 at Alhad's request. The site is public once merged. Pages still carry `noindex` so search engines skip it until the content is filled in.
+Removed in December 2026 at Alhad's request. The site is open to anyone with the link but stays unlisted for good: `noindex` in `src/layouts/Base.astro` and `public/_headers`. Don't remove it.
 
 ## Build phases
 

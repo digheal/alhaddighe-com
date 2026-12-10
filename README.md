@@ -23,3 +23,7 @@ Same steps, in `src/content/projects/`. Fill in the `github:` line with the link
 ## Editing the home page
 
 The words on the home page (jobs, education, skills, interests) are listed at the top of `src/pages/index.astro`. Colors and spacing live in `src/styles/global.css`.
+
+## Unlisted on purpose
+
+The site tells search engines not to list it, in two places: the `noindex` tag in `src/layouts/Base.astro` and `public/_headers`. Anyone with the link can still visit. Keep both unless Alhad says otherwise.
