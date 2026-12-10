@@ -1,7 +1,12 @@
 /* One serif typeface, one narrow column, dates in a left margin.
    Light by default; dark automatically when the visitor's device is set to dark. */
 :root {
-  --bg: #fdfcfa;
+  /* The page tone follows California solar (src/scripts/grid-mix.ts sets --sun from 0 to 1).
+     Full sun is the usual paper white; as solar fades in the evening the paper turns warmer and dimmer.
+     With no data --sun stays 1, so the page looks as it always did. */
+  --bg-sun: #fdfcfa;
+  --bg-dusk: #f2ebdf;
+  --bg: color-mix(in srgb, var(--bg-sun) calc(var(--sun, 1) * 100%), var(--bg-dusk));
   --text: #1d1b18;
   --muted: #6b655c;
   --soft: #4a453e;
@@ -15,7 +20,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #171513;
+    --bg-sun: #171513;
+    --bg-dusk: #100e0c;
     --text: #ece7df;
     --muted: #a39b8f;
     --soft: #c4bcb0;
@@ -31,6 +37,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
+  transition: background-color 1.5s ease;
   color: var(--text);
   font: 19px/1.6 var(--serif);
   -webkit-font-smoothing: antialiased;
@@ -91,6 +98,7 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 /* California's live grid mix, under the intro on the home page */
 .grid-now { margin: 28px 0 0; }
 .top.has-photo .grid-now { grid-column: 1; }
+.site-header + .grid-now { margin: -36px 0 56px; }
 .grid-bar { display: flex; gap: 2px; height: 6px; }
 .grid-bar span { flex-basis: 0; min-width: 2px; background: var(--muted); }
 .grid-bar [data-source="Solar"] { background: #d9a23a; }
@@ -133,6 +141,7 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
   body { font-size: 18px; }
   .page { padding: 32px 22px 40px; }
   .site-header { margin-bottom: 48px; }
+  .site-header + .grid-now { margin: -24px 0 40px; }
   .site-header nav { gap: 16px; }
   h1 { font-size: 36px; }
   .intro, .lead { font-size: 19px; }

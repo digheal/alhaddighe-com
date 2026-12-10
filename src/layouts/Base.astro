@@ -1,4 +1,5 @@
 ---
+import GridNow from "../components/GridNow.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -33,6 +34,8 @@ const updated = now.toLocaleDateString("en-US", { year: "numeric", month: "short
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Start in the last known sunlight tone so pages don't flash; grid-mix.ts updates it. -->
+    <script is:inline>try{var s=localStorage.getItem("sun");if(s)document.documentElement.style.setProperty("--sun",s)}catch(e){}</script>
     <!-- Link preview card for texts, Slack, LinkedIn and so on. The picture is public/og.png. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Alhad Dighe" />
@@ -61,6 +64,8 @@ const updated = now.toLocaleDateString("en-US", { year: "numeric", month: "short
           ))}
         </nav>
       </header>
+      {/* The home page shows the grid bar under the intro instead. */}
+      {path !== "/" && <GridNow />}
 
       <main>
         <slot />

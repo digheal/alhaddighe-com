@@ -1,4 +1,5 @@
 ---
+import GridNow from "../components/GridNow.astro";
 import { getCollection } from "astro:content";
 import Sparkline from "../components/Sparkline.astro";
 import Base from "../layouts/Base.astro";
@@ -24,11 +25,7 @@ const projects = await newest("projects");
     {photo && <img class="photo" src={photo} alt={`Photo of ${home.frontmatter.name}`} width="160" height="200" />}
     <h1>{home.frontmatter.name}</h1>
     <div class="intro"><Intro /></div>
-    <!-- Filled in live from CAISO by src/scripts/grid-mix.ts; stays hidden if the data can't load. -->
-    <div class="grid-now" hidden>
-      <div class="grid-bar" aria-hidden="true"></div>
-      <p class="grid-text"></p>
-    </div>
+    <GridNow />
   </div>
 
   <h2>Work</h2>
