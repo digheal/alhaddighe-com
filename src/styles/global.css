@@ -7,6 +7,8 @@
   --soft: #4a453e;
   --line: #e7e2da;
   --accent: #c2571a;
+  --grid: rgba(29, 27, 24, 0.07);
+  --dots: #2f6fb3;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light dark;
@@ -19,6 +21,8 @@
     --soft: #c4bcb0;
     --line: #34302a;
     --accent: #e8874d;
+    --grid: rgba(255, 255, 255, 0.06);
+    --dots: #6fa8e8;
   }
 }
 
@@ -31,6 +35,18 @@ body {
   font: 19px/1.6 var(--serif);
   -webkit-font-smoothing: antialiased;
 }
+/* Faint graph paper grid at the top of each page, with dots drifting along it
+   (see src/scripts/grid-dots.ts). Both fade out toward the edges and the bottom. */
+.backdrop {
+  position: absolute; top: 0; left: 0; right: 0; height: 640px; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 90% at 50% 0%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 90% at 50% 0%, #000 20%, transparent 100%);
+}
+.backdrop canvas { width: 100%; height: 100%; display: block; }
+body { position: relative; z-index: 0; }
+
 .page { max-width: 720px; margin: 0 auto; padding: 64px 32px 48px; }
 
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }

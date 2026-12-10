@@ -13,7 +13,7 @@ Alhad is non technical. Explain choices in plain language and give context when 
 
 ## Pages
 
-Quiet document style, chosen by Alhad in December 2026: one serif typeface (Source Serif 4), one narrow column, dates in a left margin, no tags, icons or boxes. Dark mode follows the visitor's device.
+Quiet document style, chosen by Alhad in December 2026: one serif typeface (Source Serif 4), one narrow column, dates in a left margin, no tags, icons or boxes. Dark mode follows the visitor's device. A faint grid sits at the top of each page with slow blue dots drifting along it, borrowed from the Electric Kitchen site (`src/scripts/grid-dots.ts`). Dots stay out of the text column, skip phones, and are off for reduced motion.
 
 | Page | Contents |
 |---|---|
