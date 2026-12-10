@@ -1,27 +1,22 @@
 ---
-name: Alhad Dighe
+name: alhad dighe
 jobs:
-  - when: Dates to add
+  - when: Current
     role: Program Manager
     org: StopWaste
-    summary: BayREN Green Labeling. A sentence or two on what the program does and what you own.
-    points: []
+    summary: >-
+      Working regionally to implement BayREN programs like Green Labeling,
+      bringing stakeholders together to advance electrification and energy
+      efficiency without leaving the communities who need it most behind.
   - when: Dates to add
     role: Facilitation Coordinator
     org: Clean Energy Leadership Institute
-    summary: ""
-    points: []
 education:
-  - when: Year
-    title: Degree to add
-    school: School
-photo: ""
-resume: ""
-offHours: Vintage audio, camping, cooking
+  - title: Environmental Studies and Biology
+    school: University of California Santa Cruz
 github: https://github.com/digheal
-linkedin: ""
+linkedin: https://www.linkedin.com/in/alhadd/
 ---
-
-I manage energy efficiency and electrification programs in Oakland. I run BayREN Green
-Labeling at StopWaste and coordinate facilitation for the Clean Energy Leadership Institute.
-On the side I dig into public energy data and [write it up](/projects/).
+Bit of an energy nerd, policy wonk and enthusiastic about local government, currently at StopWaste working on Bay Area wide regional energy efficiency programs.   
+  
+CELI 2025 Fellow
