@@ -25,6 +25,10 @@ const projects = await newest("projects");
     {photo && <img class="photo" src={photo} alt={`Photo of ${home.frontmatter.name}`} width="160" height="200" />}
     <h1>{home.frontmatter.name}</h1>
     <div class="intro"><Intro /></div>
+    <p class="top-links">
+      {github && <a class="button" href={github}>GitHub</a>}
+      {linkedin && <a class="button" href={linkedin}>LinkedIn</a>}
+    </p>
     <GridNow />
   </div>
 

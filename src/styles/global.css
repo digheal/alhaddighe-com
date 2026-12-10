@@ -79,6 +79,11 @@ strong, b { font-weight: 600; }
 h1 { font-weight: 400; font-size: 44px; line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 20px; }
 .intro { font-size: 21px; margin: 0 0 8px; }
 .intro p { margin: 0; }
+/* GitHub and LinkedIn as small outlined buttons under the intro. */
+.top-links { display: flex; gap: 10px; margin: 20px 0 0; }
+.top.has-photo .top-links { grid-column: 1; }
+.button { display: inline-block; padding: 5px 14px 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 16px; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.button:hover { border-color: var(--accent); }
 /* Optional photo, set on the admin page. Sits to the right of the name and intro. */
 .top.has-photo { display: grid; grid-template-columns: 1fr 160px; column-gap: 40px; }
 .top.has-photo .photo { grid-column: 2; grid-row: 1 / span 2; }
