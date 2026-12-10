@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { formatDate } from "../../lib/format";
+import { formatMonth } from "../../lib/format";
 import { github } from "../../lib/links";
 
 const projects = (await getCollection("projects", (p) => !p.data.draft)).sort(
@@ -9,26 +9,23 @@ const projects = (await getCollection("projects", (p) => !p.data.draft)).sort(
 );
 ---
 <Base title="Projects · Alhad Dighe">
-  <div class="page-head">
-    <p class="eyebrow">Projects</p>
-    <h1>Data analysis</h1>
-    <p class="lead">
-      Things I've dug into with public energy data. The code for each one is on
-      <a href={github}>my GitHub</a>.
-    </p>
-  </div>
+  <h1>Projects</h1>
+  <p class="lead">
+    Things I've dug into with public energy data. The code for each one is on <a href={github}>GitHub</a>.
+  </p>
+
+  <h2>All projects</h2>
   {projects.length > 0 ? (
-    <ul class="item-list">
-      {projects.map((p) => (
-        <li>
-          <a class="item-title" href={`/projects/${p.id}/`}>{p.data.title}</a>
-          <span class="item-meta">{formatDate(p.data.date)}</span>
-          <p class="item-summary">{p.data.summary}</p>
-          {p.data.tags.length > 0 && <ul class="tags">{p.data.tags.map((t) => <li>{t}</li>)}</ul>}
-        </li>
-      ))}
-    </ul>
+    projects.map((p) => (
+      <div class="row">
+        <span class="when">{formatMonth(p.data.date)}</span>
+        <div>
+          <a href={`/projects/${p.id}/`}>{p.data.title}</a>
+          <p>{p.data.summary}{p.data.tags.length > 0 && <span class="when"> · {p.data.tags.join(", ")}</span>}</p>
+        </div>
+      </div>
+    ))
   ) : (
-    <p class="placeholder">The first project is on its way.</p>
+    <div class="row"><span class="when">Soon</span><div class="todo">The first project is on its way.</div></div>
   )}
 </Base>

@@ -10,17 +10,19 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+const { title, date, summary, github, tags } = project.data;
 ---
-<Base title={`${project.data.title} · Alhad Dighe`} description={project.data.summary}>
+<Base title={`${title} · Alhad Dighe`} description={summary}>
   <article class="article">
-    <p class="eyebrow"><a href="/projects/">Projects</a> · {formatDate(project.data.date)}</p>
-    <h1>{project.data.title}</h1>
-    <p class="lead">{project.data.summary}</p>
-    {(project.data.github || project.data.tags.length > 0) && (
-      <div class="article-meta">
-        {project.data.github && <a class="pill-link" href={project.data.github}>View code on GitHub</a>}
-        {project.data.tags.length > 0 && <ul class="tags">{project.data.tags.map((t) => <li>{t}</li>)}</ul>}
-      </div>
+    <p class="kicker"><a href="/projects/">Projects</a>, {formatDate(date)}</p>
+    <h1>{title}</h1>
+    <p class="lead">{summary}</p>
+    {(github || tags.length > 0) && (
+      <p class="article-links">
+        {github && <a href={github}>Code on GitHub</a>}
+        {github && tags.length > 0 && " · "}
+        {tags.join(", ")}
+      </p>
     )}
     <div class="prose"><Content /></div>
   </article>
