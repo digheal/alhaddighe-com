@@ -113,6 +113,12 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 .grid-text { margin: 10px 0 0; font-size: 16px; color: var(--muted); font-style: italic; }
 .grid-clean { font-style: normal; color: var(--text); }
 .todo { color: var(--muted); font-style: italic; }
+/* Empty home page sections fold up behind a small caret. */
+.empty summary { list-style: none; cursor: pointer; width: max-content; }
+.empty summary::-webkit-details-marker { display: none; }
+.empty summary h2::after { content: "›"; display: inline-block; margin-left: 8px; font-style: normal; transition: transform 0.2s; }
+.empty[open] summary h2::after { transform: rotate(90deg); }
+.empty:not([open]) summary h2 { margin-bottom: 0; }
 
 /* Blog and Projects pages */
 .lead { font-size: 21px; color: var(--soft); margin: 0; }

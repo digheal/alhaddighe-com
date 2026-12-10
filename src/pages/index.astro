@@ -40,34 +40,45 @@ const projects = await newest("projects");
     </div>
   ))}
 
-  <h2>Projects</h2>
+  {/* A section with nothing in it yet folds up behind a caret until the first item arrives. */}
   {projects.length > 0 ? (
-    projects.map((p) => (
-      <div class="row">
-        <span class="when">{formatMonth(p.data.date)}</span>
-        <div><a href={`/projects/${p.id}/`}>{p.data.title}</a><Sparkline values={p.data.trend} /></div>
-      </div>
-    ))
+    <>
+      <h2>Projects</h2>
+      {projects.map((p) => (
+        <div class="row">
+          <span class="when">{formatMonth(p.data.date)}</span>
+          <div><a href={`/projects/${p.id}/`}>{p.data.title}</a><Sparkline values={p.data.trend} /></div>
+        </div>
+      ))}
+    </>
   ) : (
-    <div class="row">
-      <span class="when">Soon</span>
-      <div class="todo">First analysis on the way. The code will live on <a href={github}>GitHub</a>.</div>
-    </div>
+    <details class="empty">
+      <summary><h2>Projects</h2></summary>
+      <div class="row">
+        <span class="when">Soon</span>
+        <div class="todo">First analysis on the way. The code will live on <a href={github}>GitHub</a>.</div>
+      </div>
+    </details>
   )}
 
-  <h2>Writing</h2>
   {posts.length > 0 ? (
-    posts.map((p) => (
-      <div class="row">
-        <span class="when">{formatMonth(p.data.date)}</span>
-        <div><a href={`/blog/${p.id}/`}>{p.data.title}</a></div>
-      </div>
-    ))
+    <>
+      <h2>Writing</h2>
+      {posts.map((p) => (
+        <div class="row">
+          <span class="when">{formatMonth(p.data.date)}</span>
+          <div><a href={`/blog/${p.id}/`}>{p.data.title}</a></div>
+        </div>
+      ))}
+    </>
   ) : (
-    <div class="row">
-      <span class="when">Soon</span>
-      <div class="todo">First post on the way.</div>
-    </div>
+    <details class="empty">
+      <summary><h2>Writing</h2></summary>
+      <div class="row">
+        <span class="when">Soon</span>
+        <div class="todo">First post on the way.</div>
+      </div>
+    </details>
   )}
 
   <h2>Education</h2>
