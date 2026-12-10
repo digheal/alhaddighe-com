@@ -63,6 +63,14 @@ content:
             label: School
             type: string
             required: true
+      - name: photo
+        label: Photo (shows beside your intro; leave empty to hide)
+        type: image
+      - name: resume
+        label: Résumé PDF (adds a download link; leave empty to hide)
+        type: file
+        options:
+          extensions: [pdf]
       - name: offHours
         label: Off hours
         type: string

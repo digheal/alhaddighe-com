@@ -69,6 +69,11 @@ strong, b { font-weight: 600; }
 h1 { font-weight: 400; font-size: 44px; line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 20px; }
 .intro { font-size: 21px; margin: 0 0 8px; }
 .intro p { margin: 0; }
+/* Optional photo, set on the admin page. Sits to the right of the name and intro. */
+.top.has-photo { display: grid; grid-template-columns: 1fr 160px; column-gap: 40px; }
+.top.has-photo .photo { grid-column: 2; grid-row: 1 / span 2; }
+.top.has-photo h1, .top.has-photo .intro { grid-column: 1; }
+.photo { display: block; width: 160px; height: 200px; object-fit: cover; }
 h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted); margin: 56px 0 14px; }
 
 /* Rows with a date (or label) in the left margin */
@@ -110,6 +115,8 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
   .site-header nav { gap: 16px; }
   h1 { font-size: 36px; }
   .intro, .lead { font-size: 19px; }
+  .top.has-photo { display: block; }
+  .photo { width: 96px; height: 120px; margin-bottom: 20px; }
   .row { grid-template-columns: 1fr; gap: 0; }
   .row + .row { margin-top: 14px; }
 }
