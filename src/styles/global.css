@@ -91,6 +91,7 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 /* California's live grid mix, under the intro on the home page */
 .grid-now { margin: 28px 0 0; }
 .top.has-photo .grid-now { grid-column: 1; }
+.site-header + .grid-now { margin: -36px 0 56px; }
 .grid-bar { display: flex; gap: 2px; height: 6px; }
 .grid-bar span { flex-basis: 0; min-width: 2px; background: var(--muted); }
 .grid-bar [data-source="Solar"] { background: #d9a23a; }
@@ -133,6 +134,7 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
   body { font-size: 18px; }
   .page { padding: 32px 22px 40px; }
   .site-header { margin-bottom: 48px; }
+  .site-header + .grid-now { margin: -24px 0 40px; }
   .site-header nav { gap: 16px; }
   h1 { font-size: 36px; }
   .intro, .lead { font-size: 19px; }

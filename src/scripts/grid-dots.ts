@@ -8,11 +8,11 @@
 
 const CELL = 24; // must match the grid size in global.css
 const SPEED = 36; // pixels per second, slow on purpose
-const TRAIL = 90; // points kept for each dot's tail
+const TRAIL = 1.5; // seconds of tail kept behind each dot, so the tail is the same length at any frame rate
 const CLEAR = 340; // half width of the text column, in pixels, where dots are invisible
 const FADE = 140; // distance over which dots fade back in beside the column
 
-interface Dot { x: number; y: number; dx: number; dy: number; age: number; life: number; trail: [number, number][] }
+interface Dot { x: number; y: number; dx: number; dy: number; age: number; life: number; trail: [number, number, number][] }
 
 export function startGridDots(box: HTMLElement, canvas: HTMLCanvasElement) {
   const off = { setClean(_share: number) {} };
@@ -81,8 +81,8 @@ export function startGridDots(box: HTMLElement, canvas: HTMLCanvasElement) {
       d.age += dt;
       advance(d, speed() * dt);
       if (d.age > d.life || d.x < -CELL || d.x > w + CELL || d.y < -CELL || d.y > h + CELL) dots[i] = d = spawn();
-      d.trail.push([d.x + 0.5, d.y + 0.5]);
-      if (d.trail.length > TRAIL) d.trail.shift();
+      d.trail.push([d.x + 0.5, d.y + 0.5, d.age]);
+      while (d.trail.length > 1 && d.trail[0][2] < d.age - TRAIL) d.trail.shift();
       const life = Math.min(d.age, 1) * Math.min(d.life - d.age, 1);
       if (life <= 0) return;
       for (let k = 1; k < d.trail.length; k++) {
