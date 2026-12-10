@@ -1,0 +1,3 @@
+# Keep the whole site out of search engines (Alhad wants it unlisted for good).
+/*
+  X-Robots-Tag: noindex

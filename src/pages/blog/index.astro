@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../lib/format";
+
+const posts = (await getCollection("blog", (p) => !p.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+<Base title="Blog · Alhad Dighe">
+  <div class="page-head">
+    <p class="eyebrow">Blog</p>
+    <h1>Notes on clean energy</h1>
+    <p class="lead">Short pieces on energy efficiency, electrification, and the programs that make them happen.</p>
+  </div>
+  {posts.length > 0 ? (
+    <ul class="item-list">
+      {posts.map((p) => (
+        <li>
+          <a class="item-title" href={`/blog/${p.id}/`}>{p.data.title}</a>
+          <span class="item-meta">{formatDate(p.data.date)}</span>
+          {p.data.summary && <p class="item-summary">{p.data.summary}</p>}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="placeholder">The first post is on its way.</p>
+  )}
+</Base>

@@ -13,13 +13,15 @@ Alhad is non technical. Explain choices in plain language and give context when 
 
 ## Pages
 
+Layout modeled on simonmcintosh.com (layout and feel only, not its content).
+
 | Page | Contents |
 |---|---|
-| Home | Short intro, photo, status note, grid mix widget, three newest posts |
-| About | Story, roles at StopWaste (BayREN Green Labeling program manager) and CELI (Facilitation Coordinator), skills, photo, resume as a web page plus PDF download |
-| Writing | All posts, each on its own page |
-| Interests | Personal side, like vintage audio, camping, and food |
-| Contact | Contact form and LinkedIn link |
+| About (home, `/`) | One page résumé. Name, tagline, short intro, experience rows that open on click, and a side column with education, skills, writing links, and interests. Roles at StopWaste (BayREN Green Labeling program manager) and CELI (Facilitation Coordinator) |
+| Projects (`/projects/`) | Data analysis write ups. One Markdown file each in `src/content/projects/`, with chart images and a link to the GitHub repo |
+| Blog (`/blog/`) | Posts Alhad writes himself as Markdown files in `src/content/blog/` (see README) |
+
+Contact form and the grid mix widget can be added to the home page later.
 
 ## Interactive features
 
@@ -42,15 +44,15 @@ Browser CMS at alhaddighe.com/admin (Sveltia CMS or Decap CMS), GitHub login via
 - Cloudflare Web Analytics is on.
 - Should cost $0 a month beyond the domain.
 
-## Password lock (pre-launch)
+## Password lock
 
-`src/worker.js` requires a password (Cloudflare secret `SITE_PASSWORD`, any username) on every URL, including workers.dev and previews. `npm test` checks it. To launch, delete `src/worker.js` and the `"main"` line in `wrangler.jsonc`.
+Removed in December 2026 at Alhad's request. The site is open to anyone with the link but stays unlisted for good: `noindex` in `src/layouts/Base.astro` and `public/_headers`. Don't remove it.
 
 ## Build phases
 
 | Phase | Work | Done when |
 |---|---|---|
-| 1. Foundation | Repo, Astro, Cloudflare deploy, domain, password lock, analytics | Done |
+| 1. Foundation | Repo, Astro, Cloudflare deploy, domain, analytics | Done |
 | 2. Design and pages | Clean minimal design and all five pages, placeholders where content is missing | Every page looks right on phone and laptop |
 | 3. Editor | /admin CMS and login helper | A test post from /admin shows up within minutes |
 | 4. Interactive features | Contact form, grid widget, cursor effects | A test message lands in the inbox and the widget shows current data |
