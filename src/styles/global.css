@@ -89,7 +89,7 @@ strong, b { font-weight: 600; }
 .colophon .edit { margin-left: 6px; text-decoration: none; }
 
 /* Headings and intro */
-h1 { font-weight: 700; font-size: 56px; line-height: 1.07; letter-spacing: -0.03em; margin: 0 0 18px; }
+h1 { font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 16px; }
 .intro { font-size: 22px; line-height: 1.4; letter-spacing: -0.015em; color: var(--soft); margin: 0 0 8px; }
 .intro p { margin: 0; }
 .intro p + p { margin-top: 10px; } /* a second intro line, like a fellowship, sits a little apart */
@@ -197,7 +197,7 @@ h2 { font-weight: 600; font-size: 24px; letter-spacing: -0.02em; color: var(--te
   .site-header { margin-bottom: 56px; }
   .site-header + .grid-now { margin: -24px 0 40px; }
   .site-header nav { gap: 16px; }
-  h1 { font-size: 40px; }
+  h1 { font-size: 32px; }
   h2 { margin-top: 56px; }
   .intro, .lead { font-size: 19px; }
   .top.has-photo { display: block; }
