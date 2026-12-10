@@ -1,5 +1,5 @@
 ---
-name: alhad dighe
+name: Alhad Dighe
 jobs:
   - when: Current
     role: Program Manager
