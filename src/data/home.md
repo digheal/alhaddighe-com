@@ -12,7 +12,8 @@ jobs:
     role: Facilitation Coordinator
     org: Clean Energy Leadership Institute
 education:
-  - title: Environmental Studies and Biology
+  - when: BA
+    title: Environmental Studies and Biology
     school: University of California Santa Cruz
 github: https://github.com/digheal
 linkedin: https://www.linkedin.com/in/alhadd/
