@@ -13,13 +13,14 @@ Alhad is non technical. Explain choices in plain language and give context when 
 
 ## Pages
 
+Layout modeled on simonmcintosh.com (layout and feel only, not its content). Two pages for now.
+
 | Page | Contents |
 |---|---|
-| Home | Short intro, photo, status note, grid mix widget, three newest posts |
-| About | Story, roles at StopWaste (BayREN Green Labeling program manager) and CELI (Facilitation Coordinator), skills, photo, resume as a web page plus PDF download |
-| Writing | All posts, each on its own page |
-| Interests | Personal side, like vintage audio, camping, and food |
-| Contact | Contact form and LinkedIn link |
+| About (home, `/`) | One page résumé. Name, tagline, short intro, experience rows that open on click, and a side column with education, skills, writing links, and interests. Roles at StopWaste (BayREN Green Labeling program manager) and CELI (Facilitation Coordinator) |
+| Writing (`/writing/`) | All posts, each on its own page |
+
+Contact form and the grid mix widget can be added to the home page later.
 
 ## Interactive features
 
@@ -42,15 +43,15 @@ Browser CMS at alhaddighe.com/admin (Sveltia CMS or Decap CMS), GitHub login via
 - Cloudflare Web Analytics is on.
 - Should cost $0 a month beyond the domain.
 
-## Password lock (pre-launch)
+## Password lock
 
-`src/worker.js` requires a password (Cloudflare secret `SITE_PASSWORD`, any username) on every URL, including workers.dev and previews. `npm test` checks it. To launch, delete `src/worker.js` and the `"main"` line in `wrangler.jsonc`.
+Removed in December 2026 at Alhad's request. The site is public once merged. Pages still carry `noindex` so search engines skip it until the content is filled in.
 
 ## Build phases
 
 | Phase | Work | Done when |
 |---|---|---|
-| 1. Foundation | Repo, Astro, Cloudflare deploy, domain, password lock, analytics | Done |
+| 1. Foundation | Repo, Astro, Cloudflare deploy, domain, analytics | Done |
 | 2. Design and pages | Clean minimal design and all five pages, placeholders where content is missing | Every page looks right on phone and laptop |
 | 3. Editor | /admin CMS and login helper | A test post from /admin shows up within minutes |
 | 4. Interactive features | Contact form, grid widget, cursor effects | A test message lands in the inbox and the widget shows current data |

@@ -1,54 +1,118 @@
 ---
-const year = new Date().getFullYear();
+import Base from "../layouts/Base.astro";
+
+// Edit the words on the home page here. Anything marked "To add" is a placeholder.
+const linkedin = ""; // paste your LinkedIn URL between the quotes to show the button
+const tagline = ["Energy efficiency", "Electrification", "Oakland"];
+
+const jobs = [
+  {
+    role: "Program Manager, BayREN Green Labeling",
+    org: "StopWaste",
+    dates: "Dates to add",
+    summary: "Oakland, California. A sentence or two on what the program does and what you own.",
+    points: [], // add 2 to 4 short bullet points, e.g. "Program design: what you did and the result"
+  },
+  {
+    role: "Facilitation Coordinator",
+    org: "Clean Energy Leadership Institute",
+    dates: "Dates to add",
+    summary: "A sentence or two on the role.",
+    points: [],
+  },
+];
+
+const education = [
+  { title: "Degree to add", meta: "School · Year" },
+];
+
+const skills = [
+  "Energy efficiency",
+  "Building electrification",
+  "Green labeling",
+  "Program management",
+  "Facilitation",
+  "Stakeholder engagement",
+];
+
+const interests = ["Vintage audio", "Camping", "Food"];
+
+const posts: { title: string; href: string }[] = []; // newest first, filled in once writing exists
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Alhad Dighe</title>
-    <style>
-      :root {
-        --accent: #c2571a;
-        --text: #2c2c2a;
-        --muted: #5f5e5a;
-        --bg: #ffffff;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root { --text: #f1efe8; --muted: #b4b2a9; --bg: #1a1a19; }
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        background: var(--bg);
-        color: var(--text);
-        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      }
-      main { max-width: 560px; }
-      h1 { font-size: 2rem; font-weight: 600; margin: 0 0 8px; }
-      p { color: var(--muted); line-height: 1.6; margin: 0 0 24px; }
-      .dot {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
-        margin-right: 8px;
-      }
-      small { color: var(--muted); }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Alhad Dighe</h1>
-      <p>Program manager in Oakland working on energy efficiency and electrification.</p>
-      <small><span class="dot"></span>Site under construction, {year}</small>
-    </main>
-  </body>
-</html>
+<Base>
+  <div class="resume">
+    <div>
+      <div class="intro">
+        <div class="avatar" aria-hidden="true">AD</div>
+        <div>
+          <div class="name-row">
+            <h1>Alhad Dighe</h1>
+            {linkedin && (
+              <a class="pill-link" href={linkedin} aria-label="Alhad Dighe on LinkedIn">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                LinkedIn
+              </a>
+            )}
+          </div>
+          <p class="tagline">{tagline.join(" · ")}</p>
+        </div>
+      </div>
+
+      <p class="bio">
+        I'm a program manager in Oakland working on energy efficiency and electrification. At
+        <strong>StopWaste</strong> I run the BayREN Green Labeling program, and I'm a Facilitation
+        Coordinator with the <strong>Clean Energy Leadership Institute</strong>.
+      </p>
+
+      <section class="jobs" aria-labelledby="experience">
+        <h2 class="label" id="experience">Experience</h2>
+        {jobs.map((job, i) => (
+          <details open={i === 0}>
+            <summary>
+              <span class="role"><strong>{job.role}</strong> <span class="org"><span class="sep">· </span>{job.org}</span></span>
+              <span class="dates">{job.dates}</span>
+            </summary>
+            <div class="job-body">
+              <p>{job.summary}</p>
+              {job.points.length > 0 ? (
+                <ul>{job.points.map((p) => <li>{p}</li>)}</ul>
+              ) : (
+                <p class="placeholder">Key results to add.</p>
+              )}
+            </div>
+          </details>
+        ))}
+      </section>
+    </div>
+
+    <aside class="side">
+      <section aria-labelledby="education">
+        <h2 class="label" id="education">Education</h2>
+        <ul class="entries">
+          {education.map((e) => (
+            <li><span class="title">{e.title}</span><span class="meta">{e.meta}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="skills">
+        <h2 class="label" id="skills">Skills</h2>
+        <ul class="tags">{skills.map((s) => <li>{s}</li>)}</ul>
+      </section>
+
+      <section aria-labelledby="writing">
+        <h2 class="label" id="writing">Writing</h2>
+        {posts.length > 0 ? (
+          <ul class="links">{posts.map((p) => <li><a href={p.href}>{p.title}</a></li>)}</ul>
+        ) : (
+          <p class="note">First posts coming soon.</p>
+        )}
+      </section>
+
+      <section aria-labelledby="interests">
+        <h2 class="label" id="interests">Outside work</h2>
+        <ul class="tags">{interests.map((s) => <li>{s}</li>)}</ul>
+      </section>
+    </aside>
+  </div>
+</Base>

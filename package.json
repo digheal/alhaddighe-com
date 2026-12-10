@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "deploy": "astro build && wrangler deploy",
-    "test": "node --test test/*.test.js"
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
     "astro": "^5.7.0"
