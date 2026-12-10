@@ -8,7 +8,7 @@ jobs:
       Working regionally to implement BayREN programs like Green Labeling,
       bringing stakeholders together to advance electrification and energy
       efficiency without leaving the communities who need it most behind.
-  - when: Dates to add
+  - when: "2026"
     role: Facilitation Coordinator
     org: Clean Energy Leadership Institute
 education:
