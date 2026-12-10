@@ -8,6 +8,7 @@
   --line: #e7e2da;
   --accent: #c2571a;
   --grid: rgba(29, 27, 24, 0.07);
+  --dots: #2f6fb3;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light dark;
@@ -21,6 +22,7 @@
     --line: #34302a;
     --accent: #e8874d;
     --grid: rgba(255, 255, 255, 0.06);
+    --dots: #6fa8e8;
   }
 }
 

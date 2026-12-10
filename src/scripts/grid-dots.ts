@@ -1,4 +1,4 @@
-// Small dots that drift along the faint grid at the top of each page.
+// Small blue dots that drift along the faint grid at the top of each page.
 // Borrowed from the Electric Kitchen site. Plain canvas, no libraries.
 // The dots fade out as they get close to the text column so they never sit behind words.
 // They stop when the grid is off screen or the tab is hidden, and never start for
@@ -65,7 +65,7 @@ export function startGridDots(box: HTMLElement, canvas: HTMLCanvasElement) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     ctx.clearRect(0, 0, w, h);
-    const color = getComputedStyle(box).getPropertyValue("--accent").trim() || "#c2571a";
+    const color = getComputedStyle(box).getPropertyValue("--dots").trim() || "#2f6fb3";
     ctx.fillStyle = ctx.strokeStyle = color;
     ctx.lineWidth = 1.5;
     ctx.lineCap = "round";
