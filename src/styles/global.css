@@ -34,6 +34,7 @@ body {
   color: var(--text);
   font: 19px/1.6 var(--serif);
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: oldstyle-nums; /* numbers that sit with the text, like a printed book */
 }
 /* Faint graph paper grid at the top of each page, with dots drifting along it
    (see src/scripts/grid-dots.ts). Both fade out toward the edges and the bottom. */
@@ -64,6 +65,8 @@ strong, b { font-weight: 600; }
 
 /* Footer */
 .site-footer { margin-top: 88px; font-size: 15px; color: var(--muted); }
+.site-footer p { margin: 0; }
+.colophon { font-style: italic; }
 
 /* Headings and intro */
 h1 { font-weight: 400; font-size: 44px; line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 20px; }
@@ -103,7 +106,7 @@ h2 { font-weight: 400; font-style: italic; font-size: 19px; color: var(--muted);
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 .prose code { font-family: var(--mono); font-size: 0.82em; }
 .prose pre { font-family: var(--mono); font-size: 14px; line-height: 1.5; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow-x: auto; }
-.prose table { border-collapse: collapse; width: 100%; font-size: 16px; margin: 0 0 20px; }
+.prose table { font-variant-numeric: lining-nums tabular-nums; border-collapse: collapse; width: 100%; font-size: 16px; margin: 0 0 20px; }
 .prose th { font-weight: 600; text-align: left; border-bottom: 1px solid var(--text); padding: 6px 8px 6px 0; }
 .prose td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; }
 

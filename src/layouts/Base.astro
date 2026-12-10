@@ -18,7 +18,10 @@ const nav = [
   { href: "/blog/", label: "Blog" },
 ];
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
-const year = new Date().getFullYear();
+const now = new Date();
+const year = now.getFullYear();
+// The site rebuilds whenever something changes, so the build date is the "last updated" date.
+const updated = now.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "America/Los_Angeles" });
 ---
 <!doctype html>
 <html lang="en">
@@ -29,6 +32,7 @@ const year = new Date().getFullYear();
     <meta name="robots" content="noindex" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -52,7 +56,10 @@ const year = new Date().getFullYear();
         <slot />
       </main>
 
-      <footer class="site-footer">© {year} Alhad Dighe</footer>
+      <footer class="site-footer">
+        <p>© {year} Alhad Dighe · Updated {updated}</p>
+        <p class="colophon">Set in Source Serif. Built with Astro, hosted on Cloudflare.</p>
+      </footer>
     </div>
     <script>
       import { startGridDots } from "../scripts/grid-dots";
