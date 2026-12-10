@@ -17,6 +17,6 @@ education:
 github: https://github.com/digheal
 linkedin: https://www.linkedin.com/in/alhadd/
 ---
-Bit of an energy nerd, policy wonk and enthusiastic about local government, currently at StopWaste working on Bay Area wide regional energy efficiency programs.   
-  
-CELI 2025 Fellow
+> Energy nerd, policy wonk, and local government enthusiast. Currently at StopWaste working on Bay Area-wide energy efficiency programs.
+>
+> CELI 2025 Fellow
