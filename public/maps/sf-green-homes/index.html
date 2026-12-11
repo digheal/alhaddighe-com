@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Green homes in San Francisco · Alhad Dighe</title>
+
+  <!-- Leaflet draws the map. PapaParse reads the CSV file. Both are free libraries. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+
+  <style>
+    :root {
+      --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea; --link: #0066cc;
+      --solar: #2f6fb3; --heat: #1f9d6b;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --card: #1c1c1e; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; --link: #2997ff;
+              --solar: #6fa8e8; --heat: #4cc38a; }
+    }
+    html, body { margin: 0; height: 100%; font: 15px/1.45 var(--sans); color: var(--text); }
+    #map { position: absolute; inset: 0; background: var(--card); }
+
+    /* The card in the bottom left corner, over the empty area south of the city */
+    #panel {
+      position: absolute; bottom: 24px; left: 12px; z-index: 1000; width: 250px;
+      padding: 14px 16px; background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.12);
+    }
+    #panel h1 { font-size: 16px; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.01em; }
+    .row { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .count { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted); }
+    #year { width: 100%; accent-color: var(--solar); }
+    #play { margin-left: auto; font: inherit; font-size: 13px; padding: 3px 12px; border-radius: 980px;
+            border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+    small { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+    a { color: var(--link); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="panel">
+    <h1>Green homes in San Francisco</h1>
+
+    <!-- Tick boxes to show or hide each feature -->
+    <label class="row">
+      <input type="checkbox" class="feature" value="solar" checked>
+      <span class="dot" style="background:var(--solar)"></span> Solar
+      <span class="count" id="count-solar"></span>
+    </label>
+    <label class="row">
+      <input type="checkbox" class="feature" value="heat pump" checked>
+      <span class="dot" style="background:var(--heat)"></span> Heat pump
+      <span class="count" id="count-heat pump"></span>
+    </label>
+
+    <!-- Slider that shows permits filed up to the chosen year -->
+    <div class="row" style="cursor:default">
+      Through <strong id="yearLabel"></strong>
+      <button id="play">Play</button>
+    </div>
+    <input type="range" id="year" aria-label="Show permits filed through this year">
+
+    <small>Issued or completed permits for homes, from
+      <a href="https://data.sfgov.org" target="_blank">DataSF</a>.
+      Heat pumps downtown include some large buildings.</small>
+  </div>
+
+  <script>
+    // 1. Read the dot colors from the style above, so they follow light and dark mode.
+    const css = getComputedStyle(document.documentElement);
+    const COLORS = {
+      "solar": css.getPropertyValue("--solar").trim(),
+      "heat pump": css.getPropertyValue("--heat").trim()
+    };
+
+    // 2. Make the map, centered on San Francisco, with a plain gray base map.
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    // The center sits south of the city so the card at the bottom does not cover it.
+    const map = L.map("map", { preferCanvas: true, zoomControl: false }).setView([37.728, -122.44], 12);
+    L.control.zoom({ position: "topright" }).addTo(map);
+    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
+      attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+      maxZoom: 19
+    }).addTo(map);
+
+    let rows = [];                              // every permit from the CSV
+    const layer = L.layerGroup().addTo(map);    // holds the dots we draw
+    const slider = document.getElementById("year");
+
+    // 3. Read the small map file that clean_permits.py made.
+    Papa.parse("map_points.csv", {
+      download: true, header: true, dynamicTyping: true, skipEmptyLines: true,
+      complete: (result) => {
+        // Heat pumps go last so their dots sit on top of the many solar dots.
+        rows = result.data.filter(r => r.lat && r.lon)
+                          .sort((a, b) => (a.feature === "heat pump") - (b.feature === "heat pump"));
+        const years = rows.map(r => r.year);
+        slider.min = Math.min(...years);
+        slider.max = Math.max(...years);
+        slider.value = slider.max;
+        draw();
+      }
+    });
+
+    // 4. Redraw the dots whenever a box or the slider changes.
+    function draw() {
+      layer.clearLayers();
+      const year = Number(slider.value);
+      document.getElementById("yearLabel").textContent = year;
+
+      const shown = [...document.querySelectorAll(".feature:checked")].map(b => b.value);
+      const counts = { "solar": 0, "heat pump": 0 };
+
+      for (const r of rows) {
+        if (r.year > year) continue;              // not filed yet
+        counts[r.feature] += 1;
+        if (!shown.includes(r.feature)) continue; // feature is hidden
+        const heat = r.feature === "heat pump";
+        L.circleMarker([r.lat, r.lon], {
+          radius: 2, stroke: false, fillOpacity: heat ? 0.9 : 0.5,
+          fillColor: COLORS[r.feature]
+        })
+        .bindPopup(`<b>${heat ? "Heat pump" : "Solar"}</b>, ${r.year}<br>${r.neighborhood}`)
+        .addTo(layer);
+      }
+
+      for (const f in counts) {
+        document.getElementById("count-" + f).textContent = counts[f].toLocaleString();
+      }
+    }
+
+    document.querySelectorAll(".feature").forEach(b => b.addEventListener("change", draw));
+    slider.addEventListener("input", draw);
+
+    // 5. The Play button steps through the years, one every half second.
+    let timer = null;
+    const play = document.getElementById("play");
+    function stop() { clearInterval(timer); timer = null; play.textContent = "Play"; }
+    play.addEventListener("click", () => {
+      if (timer) return stop();
+      play.textContent = "Pause";
+      slider.value = 2005;
+      draw();
+      timer = setInterval(() => {
+        if (Number(slider.value) >= Number(slider.max)) return stop();
+        slider.value = Number(slider.value) + 1;
+        draw();
+      }, 500);
+    });
+  </script>
+</body>
+</html>

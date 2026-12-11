@@ -151,6 +151,9 @@ content:
         label: Trend line (optional, 5 to 12 numbers that show the shape of your data, oldest first)
         type: number
         list: true
+      - name: map
+        label: Interactive map (optional, for example /maps/sf-green-homes/)
+        type: string
       - name: draft
         label: Draft (hidden from the site while checked)
         type: boolean

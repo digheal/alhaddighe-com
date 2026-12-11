@@ -22,6 +22,7 @@ const projects = defineCollection({
     github: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
     trend: z.array(z.coerce.number()).default([]), // a few numbers for the small trend line
+    map: z.string().optional(), // optional: address of an interactive map to show above the write up, like /maps/sf-green-homes/
 
     draft: z.boolean().default(false),
   }),
