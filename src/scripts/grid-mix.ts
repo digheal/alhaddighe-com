@@ -74,13 +74,14 @@ export async function showGridMix(onClean: (share: number) => void) {
 }
 
 // Small labels under the bar, one per source. Each shows "Solar 55%" if that fits under its piece
-// of the bar, just "55%" if only that fits, and nothing if the piece is too thin.
+// of the bar, and nothing otherwise. (A bare "8%" read as part of its neighbour's label.)
+// Every source and share is in the chart's legend.
 function showBarLabels(row: HTMLElement, mix: Mix["mix"]) {
   for (const g of mix) {
     const label = document.createElement("span");
     label.style.flexGrow = String(g.share);
     row.append(label);
-    for (const text of [`${g.label} ${pct(g.share)}`, pct(g.share), ""]) {
+    for (const text of [`${g.label} ${pct(g.share)}`, ""]) {
       label.textContent = text;
       if (label.scrollWidth <= label.clientWidth) break;
     }
