@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, date, summary, github, tags } = project.data;
+const { title, date, summary, github, tags, map } = project.data;
 ---
 <Base title={`${title} · Alhad Dighe`} description={summary}>
   <article class="article">
@@ -23,6 +23,12 @@ const { title, date, summary, github, tags } = project.data;
         {github && tags.length > 0 && " · "}
         {tags.join(", ")}
       </p>
+    )}
+    {map && (
+      <>
+        <iframe class="project-map" src={map} title={`Map for ${title}`} loading="lazy"></iframe>
+        <p><a href={map}>Open the map full screen</a></p>
+      </>
     )}
     <div class="prose"><Content /></div>
   </article>

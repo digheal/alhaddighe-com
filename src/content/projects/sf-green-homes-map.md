@@ -5,15 +5,12 @@ summary: "I mapped every solar and heat pump permit SF has issued for homes. Sol
 github: "https://github.com/digheal/green-listings-map"
 tags: ["Python", "Leaflet", "DataSF permits"]
 trend: [14, 20, 23, 20, 16, 25, 42, 83, 161, 320, 303]
+map: "/maps/sf-green-homes/"
 ---
 
 I spend my days around green homes, so I wanted to see where they actually are. San Francisco publishes its permits, which turned out to be a good place to start.
 
-Every dot below is a home that pulled a permit for solar or a heat pump. Hit Play and watch the years fill in.
-
-<iframe src="/maps/sf-green-homes/" title="Map of San Francisco homes with solar or heat pump permits" style="width:100%;height:600px;border:1px solid var(--line);border-radius:14px;" loading="lazy"></iframe>
-
-[Open the map full screen](/maps/sf-green-homes/)
+Every dot on the map is a home that pulled a permit for solar or a heat pump. Hit Play and watch the years fill in.
 
 ## What stood out
 
