@@ -34,6 +34,8 @@ const updated = now.toLocaleDateString("en-US", { year: "numeric", month: "short
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Light or dark: the visitor's saved choice, else their device setting. Runs first so the page never flashes the wrong one. -->
+    <script is:inline>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
     <!-- Start in the last known sunlight tone so pages don't flash; grid-mix.ts updates it. -->
     <script is:inline>try{var s=localStorage.getItem("sun");if(s)document.documentElement.style.setProperty("--sun",s)}catch(e){}</script>
     <!-- Link preview card for texts, Slack, LinkedIn and so on. The picture is public/og.png. -->
@@ -57,6 +59,10 @@ const updated = now.toLocaleDateString("en-US", { year: "numeric", month: "short
           {nav.map((item) => (
             <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
           ))}
+          <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>
+          </button>
         </nav>
       </header>
       {/* The home page shows the grid bar under the intro instead. */}
@@ -77,6 +83,21 @@ const updated = now.toLocaleDateString("en-US", { year: "numeric", month: "short
       const box = document.querySelector<HTMLElement>(".backdrop")!;
       const dots = startGridDots(box, box.querySelector("canvas")!);
       showGridMix((clean) => dots.setClean(clean));
+
+      // Light / dark button. A click saves the choice; until then the page follows the device.
+      const root = document.documentElement;
+      const system = matchMedia("(prefers-color-scheme: dark)");
+      document.querySelector(".theme-toggle")!.addEventListener("click", () => {
+        root.classList.add("switching");
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("switching")));
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+      });
+      system.addEventListener("change", () => {
+        let saved = null;
+        try { saved = localStorage.getItem("theme"); } catch {}
+        if (!saved) root.dataset.theme = system.matches ? "dark" : "light";
+      });
     </script>
   </body>
 </html>

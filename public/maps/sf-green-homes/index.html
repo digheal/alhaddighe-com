@@ -11,16 +11,16 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
 
+  <!-- Light or dark: the site's saved choice (the button in its header), else the device setting. -->
+  <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <style>
     :root {
-      --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea; --link: #0066cc;
+      --card: #ffffff; --text: #1d1d1f; --muted: #636368; --line: #e5e5ea; --link: #0066cc;
       --solar: #2f6fb3; --heat: #1f9d6b;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      :root { --card: #1c1c1e; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; --link: #2997ff;
+    :root[data-theme="dark"] { --card: #2c2c30; --text: #ececef; --muted: #ababb1; --line: #3a3a3e; --link: #5cadff;
               --solar: #6fa8e8; --heat: #4cc38a; }
-    }
     html, body { margin: 0; height: 100%; font: 15px/1.45 var(--sans); color: var(--text); }
     #map { position: absolute; inset: 0; background: var(--card); }
 
@@ -80,7 +80,9 @@
     };
 
     // 2. Make the map, centered on San Francisco, with a plain gray base map.
-    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = document.documentElement.dataset.theme === "dark";
+    // When the light / dark button is pressed on the project page, reload so the map switches too.
+    addEventListener("storage", (e) => { if (e.key === "theme") location.reload(); });
     // The center sits south of the city so the card at the bottom does not cover it.
     const map = L.map("map", { preferCanvas: true, zoomControl: false }).setView([37.728, -122.44], 12);
     L.control.zoom({ position: "topright" }).addTo(map);
