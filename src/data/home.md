@@ -42,16 +42,6 @@ jobs:
       - >-
         Analyzed EV permitting rules and built cost and time models for
         regional decarbonization.
-  - when: 2021 to 2022
-    role: Climate Resilience Fellow
-    org: Bay Area Regional Collaborative (AmeriCorps CivicSpark)
-    points:
-      - >-
-        Helped write the Bay Area Regional Collaborative's shared climate
-        mitigation and adaptation work plan with regional planning agencies.
-      - >-
-        Co-led the statewide Climate Adaptation Network meetings and equitable
-        adaptation workshops.
 education:
   - when: BA
     title: Environmental Studies and Biology, minor in Sustainability Studies
