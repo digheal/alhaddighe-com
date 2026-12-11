@@ -14,34 +14,18 @@ jobs:
   - when: 2023 to 2026
     role: Sustainability Specialist II
     org: County of San Mateo, Sustainability Department
-    points:
-      - >-
-        Managed invoicing, reporting, budgets and performance tracking for
-        BayREN and San Mateo County Energy Watch programs, with more than $2.5M
-        for energy efficiency and building electrification.
-      - >-
-        Led a heat pump permit streamlining pilot, the first in the Bay Area,
-        working with planning and building departments in 80% of the county's
-        cities.
-      - >-
-        Coordinated multifamily electrification work, including stakeholder
-        summits with apartment owner associations.
-      - >-
-        Ran working groups with city sustainability and facilities staff,
-        helping them find funding for decarbonization projects.
+    summary: >-
+      I ran the day to day for the county's BayREN and Energy Watch programs,
+      more than $2.5M for efficiency and electrification. The highlight was
+      leading the Bay Area's first pilot to make heat pump permits simpler,
+      with building departments in most of the county's cities.
   - when: 2022 to 2023
     role: Fleet Electrification Fellow
     org: Silicon Valley Clean Energy
-    points:
-      - >-
-        Launched a fleet electrification technical assistance program for 7+
-        cities, managing a $400K consultant contract.
-      - >-
-        Built a public greenhouse gas inventory dashboard in Tableau and GIS
-        that tracks city emissions year over year.
-      - >-
-        Analyzed EV permitting rules and built cost and time models for
-        regional decarbonization.
+    summary: >-
+      I built and launched a program helping 7+ cities switch their vehicle
+      fleets to electric, and made a public dashboard that tracks each city's
+      emissions year over year.
 education:
   - when: BA
     title: Environmental Studies and Biology, minor in Sustainability Studies
