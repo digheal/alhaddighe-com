@@ -25,5 +25,3 @@ github: https://github.com/digheal
 linkedin: https://www.linkedin.com/in/alhadd
 ---
 Energy nerd, policy wonk, and local government enthusiast. Currently at StopWaste working on Bay Area-wide energy efficiency programs.
-
-CELI 2025 Fellow
