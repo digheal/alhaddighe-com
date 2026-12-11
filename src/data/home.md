@@ -18,6 +18,9 @@ education:
   - when: BA
     title: Environmental Studies and Biology
     school: University of California Santa Cruz
+  - when: "2025"
+    title: Bay Area Fellow
+    school: Clean Energy Leadership Institute
 github: https://github.com/digheal
 linkedin: https://www.linkedin.com/in/alhadd
 ---
