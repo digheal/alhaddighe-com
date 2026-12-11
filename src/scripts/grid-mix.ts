@@ -42,6 +42,7 @@ export async function showGridMix(onClean: (share: number) => void) {
 
   const box = document.querySelector<HTMLElement>(".grid-now");
   if (!box) return;
+  const trigger = box.querySelector<HTMLButtonElement>(".grid-trigger")!;
   const bar = box.querySelector(".grid-bar")!;
   for (const g of data.mix) {
     const seg = document.createElement("span");
@@ -65,20 +66,32 @@ export async function showGridMix(onClean: (share: number) => void) {
     const chart = box.querySelector<HTMLElement>(".grid-chart")!;
     drawDay(chart.querySelector(".grid-card")!, data);
     box.classList.add("has-chart");
-    // Hovering opens it on a computer, but leaving doesn't close it: a click or tap on the bar
-    // or its line opens and closes it, and so does the × in the corner.
+    trigger.disabled = false;
+    // Hovering opens it on a computer, but leaving doesn't close it: a click, tap, or keyboard toggle
+    // on the bar opens and closes it, and so does the × in the corner or pressing Escape.
     // A click right after the hover opened it (moving in to click) keeps it open instead of shutting it.
     let openedAt = 0;
     const setOpen = (open: boolean) => {
       if (open && !box.classList.contains("open")) openedAt = Date.now();
       box.classList.toggle("open", open);
       chart.inert = !open; // closed, it can't be tabbed into or read out
+      trigger.setAttribute("aria-expanded", String(open));
     };
     if (matchMedia("(hover: hover)").matches) box.addEventListener("mouseenter", () => setOpen(true));
     box.addEventListener("click", (e) => {
       const t = e.target as HTMLElement;
-      if (t.closest(".grid-close")) setOpen(false);
-      else if (!t.closest("a, .grid-card")) setOpen(!box.classList.contains("open") || Date.now() - openedAt < 600);
+      if (t.closest(".grid-close")) {
+        setOpen(false);
+        if (e.detail === 0) trigger.focus();
+      } else if (!t.closest("a, .grid-card")) {
+        setOpen(e.detail === 0 ? !box.classList.contains("open") : !box.classList.contains("open") || Date.now() - openedAt < 600);
+      }
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && box.classList.contains("open")) {
+        setOpen(false);
+        trigger.focus();
+      }
     });
   }
 }

@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import GridNow from "../components/GridNow.astro";
 import "../styles/global.css";
 
@@ -13,10 +14,12 @@ const {
 } = Astro.props;
 
 const path = Astro.url.pathname;
+// Show Blog in the top menu automatically once there is at least one published post.
+const hasPosts = (await getCollection("blog", (p) => !p.data.draft)).length > 0;
 const nav = [
   { href: "/", label: "About" },
   { href: "/projects/", label: "Projects" },
-  { href: "/blog/", label: "Blog" },
+  ...(hasPosts ? [{ href: "/blog/", label: "Blog" }] : []),
 ];
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 const now = new Date();
