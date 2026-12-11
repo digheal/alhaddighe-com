@@ -6,64 +6,62 @@ Alhad is non technical. Explain choices in plain language and give context when 
 
 ## Look and feel
 
-- Clean and minimal. White space, sharp type, subtle motion. The writing leads.
-- Accent color: burnt orange `#C2571A`. Passes contrast on white, so it works for links and buttons.
-- Light and dark mode. Works well on phones.
-- Respect reduced motion settings.
+- Clean, quiet, and readable: uses the visitor's device system sans-serif font (`--sans`), soft neutrals, generous white space, and hairline dividers.
+- Link color: `#0066cc` in light mode and `#5cadff` in dark mode.
+- Light and dark mode: follows the visitor's device by default, with a moon/sun toggle in the header saved in `localStorage`.
+- Subtle sunlight tone (`--sun`): background shifts slightly from bright daylight toward a warmer dusk tone as California solar drops.
+- Respects `prefers-reduced-motion` across animations and the background dot canvas.
 
 ## Pages
 
-Quiet document style, chosen by Alhad in December 2026: one serif typeface (Source Serif 4), one narrow column, dates in a left margin, no tags, icons or boxes. Dark mode follows the visitor's device. A faint grid sits at the top of each page with slow blue dots drifting along it, borrowed from the Electric Kitchen site (`src/scripts/grid-dots.ts`). Dots stay out of the text column, skip phones, and are off for reduced motion.
+One 800px column (`src/styles/global.css`), dates in a left margin, and a faint 24px grid at the top of each page with blue dots drifting along it outside the text column (`src/scripts/grid-dots.ts`).
 
 | Page | Contents |
 |---|---|
-| About (home, `/`) | Name, short intro, then Work, Projects, Writing, Education and Elsewhere as dated rows. Roles at StopWaste (BayREN Green Labeling program manager) and CELI (Facilitation Coordinator) |
-| Projects (`/projects/`) | Data analysis write ups. One Markdown file each in `src/content/projects/`, with chart images and a link to the GitHub repo |
-| Blog (`/blog/`) | Posts Alhad writes himself as Markdown files in `src/content/blog/` (see README) |
-
-Contact form and the grid mix widget can be added to the home page later.
+| About (home, `/`) | Name, short intro, GitHub/LinkedIn buttons, live grid bar, then résumé-style Work, Projects (with sparklines), Writing (auto-hidden when empty), Education, and Elsewhere (shown once a résumé PDF or off-hours line is added) |
+| Projects (`/projects/`) | Data analysis write-ups. One Markdown file each in `src/content/projects/`, with optional sparkline trend, chart images, interactive map iframe (`/maps/...`), and GitHub link |
+| Blog (`/blog/`) | Posts Alhad writes in `src/content/blog/`. Automatically hidden from the top navigation menu and home page until at least one non-draft post is published |
 
 ## Interactive features
 
 | Feature | Notes |
 |---|---|
-| Status note | One line, editable in the CMS |
-| Latest posts | Newest posts on Home, updates on publish |
-| Grid mix widget | Live California grid mix (where power comes from right now). A Cloudflare function fetches public CAISO data on a schedule and caches it, so the page stays fast |
-| Cursor effects | Gentle hover reactions on links and cards. Off for reduced motion |
-| Contact form | Sends through Resend (domain already verified on alhaddighe.com, shared with two other projects). Messages go to a new address at alhaddighe.com forwarded to Alhad's inbox. Email stays hidden. Cloudflare Turnstile for spam |
+| Grid mix widget | Live California grid mix (`src/worker.js` -> `/api/grid`, cached 5 min from CAISO Today's Outlook). Renders a color-coded bar, summary line, and an expandable daily stacked-area chart (opens on hover, click/tap, or keyboard Enter/Space; closes via button or Escape). Stays hidden if CAISO is down |
+| Grid-driven ambience | Clean share sets the count and speed of the drifting grid dots and tints the `AD` SVG tab icon greener; solar share drives the daylight/dusk background tone |
+| Interactive project maps | Static HTML + Leaflet + OpenFreeMap basemap (no API key) embedded on project pages, e.g. `/maps/sf-green-homes/` |
+| Contact form (optional future) | Not currently active; if added later, can use Resend (domain already verified on `alhaddighe.com`, shared with two other projects) and Cloudflare Turnstile |
 
 ## Editing
 
-Browser CMS at alhaddighe.com/admin (Sveltia CMS or Decap CMS), GitHub login via a small auth helper on Cloudflare. Alhad can edit posts, the status note, About and Interests text, and upload a new resume PDF. Saving commits to GitHub and Cloudflare rebuilds.
+Browser CMS at [app.pagescms.org](https://app.pagescms.org), configured in `.pages.yml`. Sign in with GitHub to edit `src/data/home.md`, blog posts (`src/content/blog/`), projects (`src/content/projects/`), and upload images into `public/images/` or a résumé PDF. Saving commits to GitHub and triggers a rebuild.
 
 ## Tech setup
 
-- Astro, static output. Move to the latest Astro (7.x) at the start of Phase 2.
-- Hosted on Cloudflare Workers with static assets. Workers Builds deploys every push to `main` (`npm run build`, then `npx wrangler deploy`). Other branches get preview links via `npx wrangler preview`.
-- `src/worker.js` serves `/api/grid` (live CAISO grid mix, cached 5 min) and hands every other request to the static files. "Clean" means solar, wind, geothermal, biomass, biogas, small and large hydro, and nuclear. The share also sets how many grid dots move and how fast, and how green the tab icon is. The response includes today's readings every 15 minutes for the hover chart.
+- Astro 5 (`^5.7.0`), static output in `dist/`.
+- Hosted on Cloudflare Workers with static assets (`wrangler.jsonc`). Every push to `main` runs `npm run build` and `npx wrangler deploy`.
+- `src/worker.js` serves `/api/grid` and hands all other requests to `env.ASSETS`. Tests: `npm test` (`test/worker.test.js`).
 - Cloudflare Web Analytics is on.
 - Should cost $0 a month beyond the domain.
 
 ## Password lock
 
-Removed in December 2026 at Alhad's request. The site is open to anyone with the link but stays unlisted for good: `noindex` in `src/layouts/Base.astro` and `public/_headers`. Don't remove it.
+Removed in December 2026 at Alhad's request. The site is open to anyone with the link but stays unlisted for good: `noindex` in `src/layouts/Base.astro` (and interactive map HTML) and `public/_headers`. Don't remove it.
 
-## Build phases
+## Status
 
-| Phase | Work | Done when |
+| Phase | Work | Status |
 |---|---|---|
 | 1. Foundation | Repo, Astro, Cloudflare deploy, domain, analytics | Done |
-| 2. Design and pages | Clean minimal design and all five pages, placeholders where content is missing | Every page looks right on phone and laptop |
-| 3. Editor | /admin CMS and login helper | A test post from /admin shows up within minutes |
-| 4. Interactive features | Contact form, grid widget, cursor effects | A test message lands in the inbox and the widget shows current data |
-| 5. Content and polish | About copy, resume, first post, speed and accessibility checks | A friend can browse it on their phone with no issues |
+| 2. Design and pages | System-font quiet résumé layout, light/dark toggle, Projects, Blog (auto-hidden when empty) | Done |
+| 3. Editor | Pages CMS setup (`.pages.yml`) and GitHub workflow | Done |
+| 4. Interactive features | Live CAISO `/api/grid` bar, daily chart, drifting dots, sunlight tone, tinted favicon, SF Green Homes map | Done |
+| 5. Content and polish | Résumé copy filled in, first project published; photo, résumé PDF, and first blog post optional/pending | In progress |
 
 ## Content still needed from Alhad
 
-- Photo for Home and About
-- Resume PDF
-- A line or two on how he describes himself (or a draft for him to edit)
+- Photo for Home and About (optional, editable in Pages CMS)
+- Résumé PDF (optional, editable in Pages CMS)
+- First blog post (optional; Writing and Blog menu appear automatically once published)
 
 ## DNS notes
 

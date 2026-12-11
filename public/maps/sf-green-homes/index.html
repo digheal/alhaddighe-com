@@ -30,7 +30,7 @@
 
     /* The card in the bottom left corner, over the empty area south of the city */
     #panel {
-      position: absolute; bottom: 24px; left: 12px; z-index: 1000; width: 250px;
+      position: absolute; bottom: 24px; left: 12px; z-index: 1000; width: min(250px, calc(100vw - 24px));
       padding: 14px 16px; background: var(--card); border: 1px solid var(--line);
       border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.12);
     }
@@ -60,18 +60,18 @@
     <label class="row">
       <input type="checkbox" class="feature" value="heat pump" checked>
       <span class="dot" style="background:var(--heat)"></span> Heat pump
-      <span class="count" id="count-heat pump"></span>
+      <span class="count" id="count-heat-pump"></span>
     </label>
 
     <!-- Slider that shows permits filed up to the chosen year -->
     <div class="row" style="cursor:default">
       Through <strong id="yearLabel"></strong>
-      <button id="play">Play</button>
+      <button id="play" type="button">Play</button>
     </div>
     <input type="range" id="year" aria-label="Show permits filed through this year">
 
     <small>Issued or completed permits for homes, from
-      <a href="https://data.sfgov.org" target="_blank">DataSF</a>.
+      <a href="https://data.sfgov.org" target="_blank" rel="noopener">DataSF</a>.
       Heat pumps downtown include some large buildings.</small>
   </div>
 
@@ -96,18 +96,56 @@
       style: `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`
     }).addTo(map);
 
-    let rows = [];                              // every permit from the CSV
-    const layer = L.layerGroup().addTo(map);    // holds the dots we draw
+    // Keep heat pump dots in a higher canvas pane so they always sit above the many solar dots.
+    map.createPane("heat");
+    map.getPane("heat").style.zIndex = 450;
+    const renderers = {
+      "solar": L.canvas({ padding: 0.5 }),
+      "heat pump": L.canvas({ pane: "heat", padding: 0.5 })
+    };
+
+    let rows = [];
+    const byFeatureYear = { "solar": new Map(), "heat pump": new Map() };
+    const shownYears = { "solar": new Set(), "heat pump": new Set() };
     const slider = document.getElementById("year");
 
-    // 3. Read the small map file that clean_permits.py made.
+    // 3. Read the small map file that clean_permits.py made and group markers by year once.
     Papa.parse("map_points.csv", {
       download: true, header: true, dynamicTyping: true, skipEmptyLines: true,
       complete: (result) => {
-        // Heat pumps go last so their dots sit on top of the many solar dots.
-        rows = result.data.filter(r => r.lat && r.lon)
-                          .sort((a, b) => (a.feature === "heat pump") - (b.feature === "heat pump"));
-        const years = rows.map(r => r.year);
+        rows = result.data.filter(r => r.lat && r.lon && r.year && byFeatureYear[r.feature]);
+        for (const r of rows) {
+          const buckets = byFeatureYear[r.feature];
+          let bucket = buckets.get(r.year);
+          if (!bucket) {
+            bucket = { group: L.layerGroup(), count: 0 };
+            buckets.set(r.year, bucket);
+          }
+          bucket.count += 1;
+          const heat = r.feature === "heat pump";
+          L.circleMarker([r.lat, r.lon], {
+            renderer: renderers[r.feature],
+            pane: heat ? "heat" : "overlayPane",
+            radius: 2,
+            stroke: false,
+            fillOpacity: heat ? 0.9 : 0.5,
+            fillColor: COLORS[r.feature]
+          })
+          .bindPopup(() => {
+            const el = document.createElement("div");
+            const b = document.createElement("b");
+            b.textContent = heat ? "Heat pump" : "Solar";
+            el.append(b, ", " + r.year, document.createElement("br"), r.neighborhood || "");
+            return el;
+          })
+          .addTo(bucket.group);
+        }
+
+        const years = [
+          ...byFeatureYear["solar"].keys(),
+          ...byFeatureYear["heat pump"].keys()
+        ];
+        if (!years.length) return;
         slider.min = Math.min(...years);
         slider.max = Math.max(...years);
         slider.value = slider.max;
@@ -115,44 +153,54 @@
       }
     });
 
-    // 4. Redraw the dots whenever a box or the slider changes.
+    // 4. Add or remove only the year groups that changed whenever a box or the slider moves.
     function draw() {
-      layer.clearLayers();
       const year = Number(slider.value);
       document.getElementById("yearLabel").textContent = year;
 
-      const shown = [...document.querySelectorAll(".feature:checked")].map(b => b.value);
+      const shown = new Set([...document.querySelectorAll(".feature:checked")].map(b => b.value));
       const counts = { "solar": 0, "heat pump": 0 };
 
-      for (const r of rows) {
-        if (r.year > year) continue;              // not filed yet
-        counts[r.feature] += 1;
-        if (!shown.includes(r.feature)) continue; // feature is hidden
-        const heat = r.feature === "heat pump";
-        L.circleMarker([r.lat, r.lon], {
-          radius: 2, stroke: false, fillOpacity: heat ? 0.9 : 0.5,
-          fillColor: COLORS[r.feature]
-        })
-        .bindPopup(`<b>${heat ? "Heat pump" : "Solar"}</b>, ${r.year}<br>${r.neighborhood}`)
-        .addTo(layer);
+      for (const feat of ["solar", "heat pump"]) {
+        const buckets = byFeatureYear[feat];
+        const active = shownYears[feat];
+        const showFeat = shown.has(feat);
+
+        for (const [y, bucket] of buckets) {
+          if (y <= year) counts[feat] += bucket.count;
+          const shouldShow = showFeat && y <= year;
+          const isShown = active.has(y);
+          if (shouldShow && !isShown) {
+            bucket.group.addTo(map);
+            active.add(y);
+          } else if (!shouldShow && isShown) {
+            map.removeLayer(bucket.group);
+            active.delete(y);
+          }
+        }
       }
 
-      for (const f in counts) {
-        document.getElementById("count-" + f).textContent = counts[f].toLocaleString();
-      }
+      document.getElementById("count-solar").textContent = counts["solar"].toLocaleString();
+      document.getElementById("count-heat-pump").textContent = counts["heat pump"].toLocaleString();
     }
 
     document.querySelectorAll(".feature").forEach(b => b.addEventListener("change", draw));
-    slider.addEventListener("input", draw);
+    slider.addEventListener("input", () => {
+      if (timer) stop();
+      draw();
+    });
 
-    // 5. The Play button steps through the years, one every half second.
+    // 5. The Play button steps through the years from the current slider position (or restarts at 2005 if at the end).
     let timer = null;
     const play = document.getElementById("play");
     function stop() { clearInterval(timer); timer = null; play.textContent = "Play"; }
     play.addEventListener("click", () => {
+      if (!rows.length) return;
       if (timer) return stop();
       play.textContent = "Pause";
-      slider.value = 2005;
+      if (Number(slider.value) >= Number(slider.max)) {
+        slider.value = Math.max(Number(slider.min), 2005);
+      }
       draw();
       timer = setInterval(() => {
         if (Number(slider.value) >= Number(slider.max)) return stop();
