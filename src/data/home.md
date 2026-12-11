@@ -5,12 +5,15 @@ jobs:
     role: Program Manager
     org: StopWaste
     summary: >-
-      Working regionally to implement BayREN programs like Green Labeling,
-      bringing stakeholders together to advance electrification and energy
-      efficiency without leaving the communities who need it most behind.
+      Working regionally to implement regional energy programs, bringing
+      stakeholders together to advance electrification and energy efficiency
+      without leaving the communities who need it most behind.
   - when: "2026"
     role: Facilitation Coordinator
     org: Clean Energy Leadership Institute
+  - when: 2023 to 2026
+    role: Sustainability Specialist
+    org: San Mateo County Sustainability Department
 education:
   - when: BA
     title: Environmental Studies and Biology
