@@ -126,6 +126,13 @@ h2 { font-weight: 600; font-size: 24px; letter-spacing: -0.02em; color: var(--te
 .row .org { display: block; font-size: 17px; color: var(--muted); }
 .row ul { margin: 6px 0 0; padding-left: 18px; font-size: 17px; color: var(--soft); }
 .row li { margin-bottom: 4px; }
+/* Work and Education read like a résumé: title and organization on one line, a hairline between entries. */
+.entry { align-items: baseline; }
+.entry .when { padding-top: 0; font-variant-numeric: tabular-nums; }
+.entry .org { display: inline; }
+.entry .org::before { content: " · "; }
+.entry + .entry { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.entry li::marker { color: var(--muted); }
 .spark { margin-left: 12px; vertical-align: -3px; overflow: visible; }
 .spark polyline { fill: none; stroke: var(--dots); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
 /* California's live grid mix, under the intro on the home page */
