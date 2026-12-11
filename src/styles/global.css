@@ -149,12 +149,18 @@ h2 { font-weight: 600; font-size: 24px; letter-spacing: -0.02em; color: var(--te
 .grid-text { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 .grid-clean { font-weight: 600; color: var(--text); }
 /* The chart of the day so far: a small card that floats below the line, so nothing moves. */
-.grid-now { position: relative; }
-.grid-now.has-chart { cursor: pointer; }
-.grid-chart { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 2; margin-top: 12px; padding: 20px 20px 14px; background: var(--card); border-radius: 18px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.10); cursor: default; }
-.grid-now.open .grid-chart { display: block; }
-@media (hover: hover) { .grid-now.has-chart:hover .grid-chart { display: block; } }
-.grid-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.grid-now.has-chart .grid-bar, .grid-now.has-chart .grid-labels, .grid-now.has-chart .grid-text { cursor: pointer; }
+/* The chart of the day so far. It opens below the line (hover on a computer, tap on a phone), sliding the page down
+   smoothly, and stays open until the bar is clicked again or the × is pressed (src/scripts/grid-mix.ts).
+   The slide works by growing the one grid row from 0fr to 1fr. */
+.grid-chart { display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0; transition: grid-template-rows 0.4s ease, opacity 0.3s ease, margin-top 0.4s ease; }
+.grid-now.open .grid-chart { grid-template-rows: 1fr; opacity: 1; margin-top: 16px; }
+.grid-chart > div { overflow: hidden; min-height: 0; }
+.grid-card { position: relative; padding: 20px 20px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.grid-close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); font: 20px/28px var(--sans); cursor: pointer; }
+.grid-close:hover { color: var(--text); background: var(--fill); }
+@media (prefers-reduced-motion: reduce) { .grid-chart { transition: none; } }
+.grid-chart svg { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; }
 .grid-chart path { fill: var(--c); }
 .grid-chart .later { fill: var(--line); opacity: 0.35; }
 .grid-chart line { stroke: var(--text); stroke-width: 1.5; }

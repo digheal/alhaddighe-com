@@ -1,8 +1,9 @@
 <!-- Filled in live from CAISO by src/scripts/grid-mix.ts; stays hidden if the data can't load.
-     Hovering the bar or its line (or tapping it on a phone) opens a small chart of the day so far. -->
+     Hovering the bar or its line (or tapping it on a phone) opens a small chart of the day so far,
+     which stays open until it is closed. -->
 <div class="grid-now" hidden>
   <div class="grid-bar" aria-hidden="true"></div>
   <div class="grid-labels" aria-hidden="true"></div>
   <p class="grid-text"></p>
-  <div class="grid-chart" aria-hidden="true"></div>
+  <div class="grid-chart" inert><div><div class="grid-card"></div></div></div>
 </div>

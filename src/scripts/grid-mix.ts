@@ -47,7 +47,6 @@ export async function showGridMix(onClean: (share: number) => void) {
     const seg = document.createElement("span");
     seg.style.flexGrow = String(g.share);
     seg.dataset.source = g.label;
-    seg.title = `${g.label} ${pct(g.share)}`;
     bar.append(seg);
   }
   const top = data.mix.find((g) => g.label === data.top);
@@ -63,12 +62,23 @@ export async function showGridMix(onClean: (share: number) => void) {
   showBarLabels(box.querySelector(".grid-labels")!, data.mix);
 
   if (data.today?.length > 1) {
-    drawDay(box.querySelector(".grid-chart")!, data);
+    const chart = box.querySelector<HTMLElement>(".grid-chart")!;
+    drawDay(chart.querySelector(".grid-card")!, data);
     box.classList.add("has-chart");
-    // Hover opens it on a computer (see global.css); a tap or click pins it open or shut.
+    // Hovering opens it on a computer, but leaving doesn't close it: a click or tap on the bar
+    // or its line opens and closes it, and so does the × in the corner.
+    // A click right after the hover opened it (moving in to click) keeps it open instead of shutting it.
+    let openedAt = 0;
+    const setOpen = (open: boolean) => {
+      if (open && !box.classList.contains("open")) openedAt = Date.now();
+      box.classList.toggle("open", open);
+      chart.inert = !open; // closed, it can't be tabbed into or read out
+    };
+    if (matchMedia("(hover: hover)").matches) box.addEventListener("mouseenter", () => setOpen(true));
     box.addEventListener("click", (e) => {
-      if ((e.target as HTMLElement).closest("a")) return;
-      box.classList.toggle("open");
+      const t = e.target as HTMLElement;
+      if (t.closest(".grid-close")) setOpen(false);
+      else if (!t.closest("a, .grid-card")) setOpen(!box.classList.contains("open") || Date.now() - openedAt < 600);
     });
   }
 }
@@ -95,7 +105,8 @@ const minutes = (t: string) => {
 
 // A stacked area chart of the day so far, midnight to midnight, with a "now" line.
 function drawDay(el: HTMLElement, data: Mix) {
-  const W = 600, H = 150, x = (t: string) => (minutes(t) / 1440) * W, y = (v: number) => H - v * H;
+  // G is a strip to the right of the plot for the 25/50/75% labels, so they never sit on the chart.
+  const W = 600, H = 150, G = 48, x = (t: string) => (minutes(t) / 1440) * W, y = (v: number) => H - v * H;
   const rows = data.today;
   let svg = "";
   let base = rows.map(() => 0);
@@ -109,21 +120,23 @@ function drawDay(el: HTMLElement, data: Mix) {
   });
   const now = x(rows[rows.length - 1][0]);
   svg += `<rect class="later" x="${now}" width="${W - now}" height="${H}"/>`;
-  // Faint lines at 25%, 50% and 75% of the mix, labelled on the right where the day hasn't happened yet.
+  // Faint lines at 25%, 50% and 75% of the mix, labelled in the strip to the right.
   [0.25, 0.5, 0.75].forEach((v) => {
-    svg += `<line class="guide" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${W - 4}" y="${y(v) - 4}" text-anchor="end">${pct(v)}</text>`;
+    svg += `<line class="guide" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${W + 8}" y="${y(v) + 4}">${pct(v)}</text>`;
   });
-  svg += `<line x1="${now}" x2="${now}" y2="${H}"/><text class="now" x="${now + 5}" y="12">now</text>`;
+  // "now" sits just above the top of its line, clear of the chart.
+  svg += `<line x1="${now}" x2="${now}" y2="${H}"/><text class="now" x="${Math.min(Math.max(now, 14), W - 14)}" y="-7" text-anchor="middle">now</text>`;
   [["12 am", 0], ["6 am", 0.25], ["noon", 0.5], ["6 pm", 0.75], ["midnight", 1]].forEach(([l, f], i, all) => {
     const anchor = i === 0 ? "start" : i === all.length - 1 ? "end" : "middle";
-    svg += `<text x="${+f * W}" y="${H + 18}" text-anchor="${anchor}">${l}</text>`;
+    svg += `<text x="${+f * W}" y="${H + 24}" text-anchor="${anchor}">${l}</text>`;
   });
 
   const best = rows.reduce((a, b) => (b[1] > a[1] ? b : a));
   const worst = rows.reduce((a, b) => (b[1] < a[1] ? b : a));
   const shown = data.groups.filter((_, k) => rows.some((r) => r[2][k] > 0));
   el.innerHTML =
-    `<svg viewBox="0 0 ${W} ${H + 24}" role="img" aria-label="California's power mix today">${svg}</svg>` +
+    `<button class="grid-close" type="button" aria-label="Close chart">×</button>` +
+    `<svg viewBox="0 -20 ${W + G} ${H + 50}" role="img" aria-label="California's power mix today">${svg}</svg>` +
     `<p class="grid-legend">${shown
       .map((l) => `<span data-source="${l}"><i></i>${l} <b>${pct(rows[rows.length - 1][2][data.groups.indexOf(l)])}</b></span>`)
       .join("")}</p>` +
