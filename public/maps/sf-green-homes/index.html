@@ -6,9 +6,13 @@
   <meta name="robots" content="noindex">
   <title>Green homes in San Francisco · Alhad Dighe</title>
 
-  <!-- Leaflet draws the map. PapaParse reads the CSV file. Both are free libraries. -->
+  <!-- Leaflet draws the map. MapLibre and its Leaflet plugin draw the free OpenFreeMap
+       basemap underneath. PapaParse reads the CSV file. All are free libraries. -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
   <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
 
   <style>
@@ -84,9 +88,10 @@
     // The center sits south of the city so the card at the bottom does not cover it.
     const map = L.map("map", { preferCanvas: true, zoomControl: false }).setView([37.728, -122.44], 12);
     L.control.zoom({ position: "topright" }).addTo(map);
-    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
-      attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
-      maxZoom: 19
+    // OpenFreeMap is free and needs no key. Positron is light gray, Dark is for dark mode.
+    // The map credits (OpenFreeMap, OpenMapTiles, OpenStreetMap) come with the style itself.
+    L.maplibreGL({
+      style: `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`
     }).addTo(map);
 
     let rows = [];                              // every permit from the CSV
