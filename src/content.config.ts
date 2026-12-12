@@ -23,6 +23,7 @@ const projects = defineCollection({
     tags: z.array(z.string()).default([]),
     trend: z.array(z.coerce.number()).default([]), // a few numbers for the small trend line
     map: z.string().optional(), // optional: address of an interactive map to show above the write up, like /maps/sf-green-homes/
+    image: z.string().optional(), // optional: picture for the project's card on the Projects page, like /images/my-chart.png
 
     draft: z.boolean().default(false),
   }),

@@ -5,6 +5,7 @@ summary: "One sentence on the question you looked at and what you found."
 github: "https://github.com/digheal/your-repo-name"
 tags: ["Python", "CAISO data"]
 trend: [12, 15, 14, 20, 26, 31] # optional: a few numbers for the small trend line next to the title
+image: "/images/my-chart.png" # optional: a chart picture for this project's card on the Projects page (save it in public/images)
 draft: true
 ---
 

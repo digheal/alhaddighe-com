@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import Sparkline from "../../components/Sparkline.astro";
+import ProjectThumb from "../../components/ProjectThumb.astro";
 import Base from "../../layouts/Base.astro";
 import { formatMonth } from "../../lib/format";
 import { github } from "../../lib/links";
@@ -16,15 +16,19 @@ const projects = (await getCollection("projects", (p) => !p.data.draft)).sort(
   </p>
 
   {projects.length > 0 ? (
-    projects.map((p) => (
-      <div class="row">
-        <span class="when">{formatMonth(p.data.date)}</span>
-        <div>
-          <a href={`/projects/${p.id}/`}>{p.data.title}</a><Sparkline values={p.data.trend} />
-          <p>{p.data.summary}{p.data.tags.length > 0 && <span class="when"> · {p.data.tags.join(", ")}</span>}</p>
-        </div>
-      </div>
-    ))
+    <div class="cards">
+      {projects.map((p) => (
+        <a class="card" href={`/projects/${p.id}/`}>
+          <ProjectThumb image={p.data.image} values={p.data.trend} />
+          <div class="card-body">
+            <span class="when">{formatMonth(p.data.date)}</span>
+            <h2>{p.data.title}</h2>
+            <p>{p.data.summary}</p>
+            {p.data.tags.length > 0 && <p class="when">{p.data.tags.join(", ")}</p>}
+          </div>
+        </a>
+      ))}
+    </div>
   ) : (
     <div class="row"><span class="when">Soon</span><div class="todo">The first project is on its way.</div></div>
   )}
