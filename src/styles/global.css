@@ -76,8 +76,19 @@ strong, b { font-weight: 600; }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--link) 45%, transparent); outline-offset: 2px; border-radius: 6px; }
 ::selection { background: color-mix(in srgb, var(--link) 22%, transparent); }
 
-/* Header */
-.site-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 48px; font-size: 15px; }
+/* Header. It sticks to the top as you scroll: a frosted bar fades in behind it and it gets a little slimmer.
+   The bottom margin grows by as much as the padding shrinks, so the page under it never jumps.
+   A small script in Base.astro adds the "scrolled" class. */
+html { scroll-padding-top: 64px; } /* in-page jumps and keyboard focus land below the bar, not under it */
+body { overflow-x: clip; } /* the bar's background reaches the window edges without adding a sideways scroll */
+.site-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: -14px 0 34px; padding: 14px 0; font-size: 15px; position: sticky; top: 0; z-index: 10; }
+.site-header::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: -1; opacity: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.site-header.scrolled { padding: 8px 0; margin-bottom: 46px; }
+.site-header.scrolled::before { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-header { transition: padding 0.25s ease, margin-bottom 0.25s ease; }
+  .site-header::before { transition: opacity 0.25s ease; }
+}
 .brand { color: var(--text); font-weight: 600; }
 .site-header nav { display: flex; gap: 26px; margin-left: auto; }
 /* The current page is in full ink; the others are a shade lighter. */
@@ -192,6 +203,38 @@ h2 { font-weight: 600; font-size: 24px; letter-spacing: -0.02em; color: var(--te
 .lead { font-size: 22px; line-height: 1.4; letter-spacing: -0.015em; color: var(--soft); margin: 0; }
 .lead + .row { margin-top: 36px; }
 
+/* Project cards on the Projects page: a chart picture on the left (on top on phones), words on the right.
+   The whole card is one link. See src/components/ProjectThumb.astro for the picture. */
+.cards { display: grid; gap: 16px; margin-top: 36px; }
+.card { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; color: var(--text); text-decoration: none; transition: box-shadow 0.2s, border-color 0.2s; }
+.card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--line) 60%, var(--muted)); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08); }
+.card h2 { margin: 2px 0 0; font-size: 21px; line-height: 1.25; color: var(--link); }
+.card:hover h2 { text-decoration: underline; }
+.card p { margin: 6px 0 0; color: var(--soft); }
+.card .when { display: block; padding: 0; }
+.card p.when { margin-top: 8px; }
+.card-body { padding-right: 8px; }
+.thumb { aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; background-color: var(--bg); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 12px 12px; }
+.thumb img, .thumb svg { display: block; width: 100%; height: 100%; object-fit: contain; }
+.thumb polyline { fill: none; stroke: var(--dots); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.thumb circle { fill: var(--dots); }
+
+/* The 404 page: a dot that has wandered off its line on graph paper. */
+.lost-art { display: block; width: 240px; max-width: 100%; height: auto; margin: 8px 0 24px; border-radius: 14px; background-color: var(--card); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; border: 1px solid var(--line); }
+.lost-trail { fill: none; stroke: var(--dots); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 6; opacity: 0.7; }
+.lost-dot { fill: var(--dots); }
+@media (prefers-reduced-motion: no-preference) {
+  .lost-dot { animation: wander 3s ease-in-out infinite alternate; }
+}
+@keyframes wander { to { transform: translate(6px, -4px); } }
+.lost .when { margin: 0 0 6px; padding: 0; }
+
+/* Sections fade in gently as they scroll into view (a script in Base.astro adds these classes).
+   Only things below the first screen take part, and nothing moves for visitors with "reduce motion" on.
+   Without the script everything simply shows. */
+.reveal { opacity: 0; transform: translateY(12px); }
+.reveal.in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
+
 /* A single post or project */
 .kicker { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
 .kicker a { text-decoration: none; }
@@ -215,7 +258,8 @@ h2 { font-weight: 600; font-size: 24px; letter-spacing: -0.02em; color: var(--te
 @media (max-width: 600px) {
   body { font-size: 17px; }
   .page { padding: 32px 22px 40px; }
-  .site-header { margin-bottom: 36px; }
+  .site-header { margin-bottom: 22px; }
+  .site-header.scrolled { margin-bottom: 34px; }
   .site-header + .grid-now { margin: -16px 0 32px; }
   .site-header nav { gap: 16px; }
   h1 { font-size: 32px; }
@@ -224,6 +268,8 @@ h2 { font-weight: 600; font-size: 24px; letter-spacing: -0.02em; color: var(--te
   .top.has-photo { display: block; }
   .photo { width: 96px; height: 120px; margin-bottom: 20px; border-radius: 14px; }
   .row { grid-template-columns: 1fr; gap: 0; }
+  .card { grid-template-columns: 1fr; gap: 14px; padding: 12px 12px 16px; }
+  .card-body { padding: 0 4px; }
 }
 
 /* Interactive map on a project page (the map: line in a project file) */

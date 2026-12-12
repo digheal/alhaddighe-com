@@ -96,6 +96,22 @@ const updated = now.toLocaleDateString("en-US", { year: "numeric", month: "short
         root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
         try { localStorage.setItem("theme", root.dataset.theme); } catch {}
       });
+      // The top bar turns frosted and slims down once the page is scrolled.
+      const header = document.querySelector(".site-header")!;
+      const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Sections below the first screen fade in as they scroll into view. Skipped for "reduce motion".
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const seen = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+        }, { rootMargin: "0px 0px -40px 0px" });
+        for (const el of document.querySelectorAll("main h2, main .row, main .card, main .prose > *, main .project-map")) {
+          if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("reveal"); seen.observe(el); }
+        }
+      }
+
       system.addEventListener("change", () => {
         let saved = null;
         try { saved = localStorage.getItem("theme"); } catch {}

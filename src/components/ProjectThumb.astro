@@ -1,0 +1,22 @@
+---
+// The small picture on a project's card. Uses the project's "image" (a chart) when there is one.
+// Without one it draws the project's trend numbers as a bigger line on graph paper,
+// and with neither it shows plain graph paper with a single blue dot.
+interface Props { image?: string; values?: number[] }
+const { image, values = [] } = Astro.props;
+const w = 240, h = 160, pad = 24;
+const min = Math.min(...values), max = Math.max(...values);
+const range = max - min || 1;
+const points = values
+  .map((v, i) => `${(pad + (i / (values.length - 1)) * (w - pad * 2)).toFixed(1)},${(h - pad - ((v - min) / range) * (h - pad * 2)).toFixed(1)}`)
+  .join(" ");
+---
+<div class="thumb" aria-hidden="true">
+  {image ? (
+    <img src={image} alt="" width="240" height="160" loading="lazy" decoding="async" />
+  ) : values.length > 1 ? (
+    <svg viewBox={`0 0 ${w} ${h}`}><polyline points={points} /></svg>
+  ) : (
+    <svg viewBox={`0 0 ${w} ${h}`}><circle cx="120" cy="80" r="5" /></svg>
+  )}
+</div>

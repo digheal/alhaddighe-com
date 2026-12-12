@@ -154,6 +154,9 @@ content:
       - name: map
         label: Interactive map (optional, for example /maps/sf-green-homes/)
         type: string
+      - name: image
+        label: Card picture (optional, a chart for the Projects page; without one the card shows your trend line)
+        type: image
       - name: draft
         label: Draft (hidden from the site while checked)
         type: boolean

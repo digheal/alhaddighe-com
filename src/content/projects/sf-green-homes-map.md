@@ -22,6 +22,7 @@ trend:
   - 310
   - 297
 map: /maps/sf-green-homes/
+image: /images/sf-green-homes-card.png
 draft: false
 ---
 Every dot is a San Francisco home that pulled a permit through late 2026. Solar panels and heat pumps (for heating, cooling and hot water) are two of the biggest ways a home can cut its emissions, and public permit logs show where those upgrades are actually landing. A few patterns jump right off the map.
